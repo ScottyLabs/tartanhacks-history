@@ -183,6 +183,7 @@
 
   /* no orphans anywhere: browsers that support it rebalance the last lines */
   #about .para,#theme .tx,.tbd .tbdTx{text-wrap:pretty}
+  #theme .tx{text-align:left!important}   /* ragged right, evened out by evenRag() */
 
   /* ============ mobile (phones): readable type, sections reflow instead of shrinking the 1728 frame ============ */
   @media (max-width:700px){
@@ -231,6 +232,11 @@
     #sponsors .tier--partner li{height:42px}
     #sponsors .tier .wm{font-size:20px}
   }
+
+  /* theme text: hand-set lines, each tracked to the same measure, so the block is a clean rectangle (desktop);
+     smaller screens let it flow (the per-line tracking and breaks only apply while the text is at its designed size) */
+  #theme .tx .gap{display:block;height:1.15em}
+  @media (min-width:1101px){#theme .tx .ln{display:block;white-space:nowrap;letter-spacing:var(--ls)}}
 </style>
 </head>
 <body class="locked">
@@ -280,7 +286,7 @@
 <section id="theme" aria-label="Theme">
   <svg id="band" viewBox="0 0 2195 1219" preserveAspectRatio="none" aria-hidden="true"><defs id="bandDefs"></defs><g id="bandCells" transform="matrix(-1.14323 0 0 -1.12870 2195 1219)"></g></svg>
   <h2 class="ttl">Kaleidoscope</h2>
-  <p class="tx">This year’s TartanHacks theme is Kaleidoscope. <br class="lb">A kaleidoscope takes a handful of individual pieces and transforms them into seemingly endless patterns. With every turn, the same elements come together in new and unexpected ways. TartanHacks operates on a similar principle, bringing together people with different backgrounds, skills, and perspectives to see what they can create in a single weekend.<br><br>The kaleidoscope represents the spirit of experimentation, collaboration, and possibility that defines a hackathon.</p>
+  <p class="tx"><span class="ln" style="--ls:-0.0021em">This year’s TartanHacks theme is Kaleidoscope. Kaleidoscopes </span><span class="ln" style="--ls:0.0101em">take a handful of simple, individual pieces and transform them </span><span class="ln" style="--ls:-0.0116em">into seemingly endless patterns. With each turn, the same pieces </span><span class="ln" style="--ls:0.0027em">come together in new and surprising ways. TartanHacks works </span><span class="ln" style="--ls:0.0124em">the same way, bringing together people with all kinds of skills, </span><span class="ln" style="--ls:-0.0039em">backgrounds, and perspectives to see what they can create in a </span><span class="ln" style="--ls:0.0067em">single weekend of building, learning, and meeting new people.</span><span class="gap"></span><span class="ln" style="--ls:0.0020em">The kaleidoscope represents the very spirit of experimentation, </span><span class="ln" style="--ls:-0.0046em">collaboration and possibility that sits at the heart of a hackathon.</span></p>
 </section>
 <div id="tbaWrap">
 <section class="tba tbd" id="schedule" aria-label="Schedule" data-glyph="#p-ob" data-gw="134" data-emb="EA0" data-col="#FF5320"><svg class="tbdArt" viewBox="0 0 1728 566" aria-hidden="true"></svg><h2>Schedule</h2><p class="tbdTx">To be announced!</p></section>
@@ -978,6 +984,16 @@ document.getElementById('replay').addEventListener('click',e=>{e.preventDefault(
         img.style.height=innerWidth<=700?`${m/Math.sqrt(a)}px`:`calc(max(${m}px, ${d}/1728*100vw) / ${Math.sqrt(a)})`;};
       if(img.complete)size();else img.addEventListener('load',size);addEventListener('resize',size);}}
 })();
+
+/* ============ even rag: shrink the theme text's column to the narrowest width that keeps the same number of lines,
+   so every line runs close to the full measure (a near-rectangle without justifying), then re-centre it ============ */
+(function(){const tx=document.querySelector('#theme .tx');if(!tx)return;
+  function fit(){tx.style.width='';tx.style.left='';
+    if(innerWidth>1100){const fs=parseFloat(getComputedStyle(tx).fontSize),W=Math.ceil(615/24*fs)+2;tx.style.width=W+'px';tx.style.left=`calc(50vw - ${W/2}px)`;return;}
+    const full=tx.getBoundingClientRect().width,h0=tx.offsetHeight;
+    let lo=full*0.6,hi=full;for(let i=0;i<14;i++){const m=(lo+hi)/2;tx.style.width=m+'px';if(tx.offsetHeight>h0)lo=m;else hi=m;}
+    tx.style.width=Math.ceil(hi)+'px';tx.style.left=`calc(50vw - ${Math.ceil(hi)/2}px)`;}
+  fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);})();
 </script>
 </body>
 </html>
