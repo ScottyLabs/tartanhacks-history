@@ -224,6 +224,7 @@
     #sponsors .tier{margin:0 0 36px}
     #sponsors .tier h3{font-size:16px;text-align:center;margin:0 0 16px}
     #sponsors .tIcon{display:block;width:30px;height:30px;margin:0 auto 10px}
+    #sponsors .tier--title .tIcon{width:64px;height:64px;margin-bottom:14px}   /* the title tier gets the full snowflake, so it's big enough for its detail */
     #sponsors .tier ul{display:flex;flex-wrap:wrap;justify-content:flex-start;max-width:340px;margin:0 auto}
     #sponsors .tier li{width:50%;justify-content:center;height:58px}
     #sponsors .tier--title li{width:100%;height:72px}
@@ -968,7 +969,7 @@ document.getElementById('replay').addEventListener('click',e=>{e.preventDefault(
   r2.innerHTML=h;})();
 
 /* ============ sponsor logos: equal visual area per tier (height = base / sqrt(aspect)), Mechanize wordmark, tier emblems ============ */
-(function(){const BASE={'tier--title':[90,40],'tier--premier':[62,26],'tier--partner':[44,19]},ICON={'tier--title':'SA0','tier--premier':'SC0','tier--partner':'SB0'};
+(function(){const BASE={'tier--title':[90,40],'tier--premier':[62,26],'tier--partner':[44,19]},ICON={'tier--title':'EC0','tier--premier':'SC0','tier--partner':'SB0'};
   for(const t of document.querySelectorAll('#sponsors .tier')){const key=[...t.classList].find(c=>BASE[c]);if(!key)continue;
     const h3=t.querySelector('h3');if(h3&&!h3.querySelector('.tIcon'))h3.insertAdjacentHTML('afterbegin',`<svg class="tIcon" viewBox="0 0 150 150" aria-hidden="true"><use href="#${ICON[key]}"/></svg>`);
     for(const img of t.querySelectorAll('img')){
