@@ -1,174 +1,291 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TartanHacks 2027</title>
-    <meta name="description" content="TartanHacks 2027 placeholder" />
-    <style>
-      :root {
-        color-scheme: dark;
-        --red: #c41230;
-        --ink: #f6f1ea;
-        --muted: #cbb8b2;
-      }
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TartanHacks 2027</title>
+<meta name="description" content="TartanHacks 2027, February 5 to 6. The largest hackathon in Pittsburgh, presented by ScottyLabs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tartanhacks-site.vercel.app/">
+<meta property="og:title" content="TartanHacks 2027">
+<meta property="og:description" content="TartanHacks 2027, February 5 to 6. The largest hackathon in Pittsburgh, presented by ScottyLabs.">
+<meta property="og:image" content="https://tartanhacks-site.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="888">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TartanHacks 2027">
+<meta name="twitter:description" content="TartanHacks 2027, February 5 to 6. The largest hackathon in Pittsburgh, presented by ScottyLabs.">
+<meta name="twitter:image" content="https://tartanhacks-site.vercel.app/assets/og.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
+<link rel="apple-touch-icon" href="assets/favicon.svg?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500&family=DM+Mono:wght@400&family=Varela+Round&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#13161C; --panel:#1C2029; --orange:#FF5320; --blue:#008FF7; --magenta:#FF1FBF;
+    --white:#FAFAFA; --grey:#828282; --violet:#5B00FF; --lilac:#B9B0D7; --mint:#D8FFD6;
+    --display:"SF Pro Rounded",ui-rounded,"Nunito",system-ui,sans-serif;
+    --mono:"DM Mono",ui-monospace,monospace;
+    --sub:"Bricolage Grotesque",system-ui,sans-serif;
+    --glyph:"Varela Round",var(--display);
+    --pad:48px;
+  }
+  *{box-sizing:border-box}
+  .after{display:none} /* scroll room: the pattern ends with the hero, plain ink below */
+  .eggon [fill]:not([fill="none"]){fill:#008FF7}.eggon [stroke]:not([stroke="none"]){stroke:#008FF7}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:clip;overscroll-behavior:none}   /* no rubber-band past the top or the bottom */ /* wide decorations must never make the page scroll sideways (that shifted everything off-centre) */
+  html,body{margin:0;background:var(--ink);color:var(--white);font-family:var(--display);-webkit-font-smoothing:antialiased}
+  body.locked{overflow:hidden}
+  a{color:inherit;text-decoration:none}
 
-      * {
-        box-sizing: border-box;
-      }
+  /* ---------- hero / splash ---------- */
+  .hero{position:sticky;top:0;z-index:1;height:100vh;height:100svh;min-height:620px;overflow:hidden}   /* svh: centre on the VISIBLE screen (iOS bars) */
+  #stage{position:relative;z-index:1;height:calc(max(100vh,620px) + 170vh)} /* scroll room: the wordmark closes into the mark while the hero stays pinned */
+  .fadeout{transition:none!important}
+  /* to-be-announced sections (dark): centred title + rounded panel, laid out on the 1728 frame */
+  #tbaWrap{position:relative;z-index:3;background:#13161C;padding:calc(120/1728*100vw) 0 0;width:100%;box-sizing:border-box}   /* page ends at the footer lockup */
+  .tba{width:calc(100% - 100/1728*100vw);max-width:1628px;margin:0 auto calc(110/1728*100vw)}
+  .tba h2{margin:0 0 calc(56/1728*100vw);text-align:center;color:#FAFAFA;font:500 calc(48/1728*100vw)/0.94 "SF Pro Rounded",ui-rounded,system-ui,sans-serif;letter-spacing:-0.04em;text-transform:uppercase}
+  .tba .panel{background:#1C2029;border-radius:calc(16/1728*100vw);height:calc(235/1728*100vw);display:flex;align-items:center;justify-content:center}
+  /* sponsors: same list + tiers as Nova, white logos on the dark panels; every logo gets the same visual area (height ∝ 1/√aspect) */
+  #sponsors{position:relative;padding:calc(120/1728*100vw) 0 calc(160/1728*100vw)}
+  /* sponsors: logos in a clear centre column, emblem pulse only in the side gutters */
+  #sponsors .spcol{width:calc(860/1728*100vw);margin:0 auto}
+  #sponsors h2{margin-bottom:calc(24/1728*100vw)}
+  /* TBD sections: title + "To be announced!" between mirrored decorations (edge-cropped emblem + solid/faded/outline glyph echoes) */
+  .tba.tbd{position:relative;width:100%;max-width:none;height:calc(566/1728*100vw);margin:0}
+  .tbd .tbdArt{position:absolute;left:calc(50% - 50vw);top:0;width:100vw;height:100%;display:block;overflow:hidden}
+  .tbd h2{position:absolute;left:0;right:0;top:calc(80/1728*100vw);margin:0}
+  .tbd .tbdTx{position:absolute;left:0;right:0;top:calc(296/1728*100vw);margin:0;text-align:center;color:#FAFAFA;font:300 calc(24/1728*100vw)/1.15 "SF Pro Rounded",ui-rounded,system-ui,sans-serif}
+  /* sponsors (mockup 12:28): left-aligned column, blue tier labels; each tier gets a mirrored edge emblem, Premier = full snowflake, Partner = simpler two-colour diamond-chain */
+  #sponsors h2,#sponsors .tba h2{text-align:center!important}
 
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 1.5rem;
-        padding: 2.5rem 1.25rem;
-        font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-        color: var(--ink);
-        background:
-          linear-gradient(180deg, rgba(16, 6, 8, 0.25), rgba(16, 6, 8, 0.88)),
-          repeating-linear-gradient(
-            90deg,
-            #6e1020 0 18px,
-            #14080c 18px 36px,
-            #8a1c2c 36px 42px,
-            #14080c 42px 72px
-          );
-      }
+  /* field after Sponsors: the theme-band emblem pulse, small sizes only (two-colour / dots), where the trail dissolves */
+  #field{position:relative;z-index:1;height:calc(760/1728*100vw);margin-top:calc(-60/1728*100vw);background:#13161C;overflow:hidden}   /* shorter: a window onto the band, starting at its first full row */
+  #sponsors{z-index:2!important;position:relative;background:transparent}
+  #fdBand{position:absolute;left:calc(50vw - 1052/1728*100vw);top:calc(-190/1728*100vw);width:calc(2195/1728*100vw);height:calc(1219/1728*100vw);display:block}
+  /* sponsors, mockup 12:36 proportions (1728 frame): big snowflake + full diamond-chain stacked on the left edge, no gap */
+  #sponsors .spEm{position:absolute;left:0;top:0;width:calc(420/1728*100vw);height:calc(1000/1728*100vw);overflow:visible;pointer-events:none;z-index:0}
+  #sponsors h2{margin-bottom:calc(90/1728*100vw)}
+  /* sponsors = mockup 12:43 (x1.7 into the 1728 frame): snowflake top-left, diamond-chain lower-middle, big squares, then the field */
+  #sponsors{height:calc(1360/1728*100vw);padding:0!important;overflow:visible}
+  #sponsors .spEm{left:0;top:0;width:100vw;height:calc(1360/1728*100vw)}
+  #sponsors .spcol{position:absolute;inset:0;width:auto;margin:0;z-index:1}
+  #sponsors h2{position:absolute;left:calc(755/1728*100vw);top:calc(175/1728*100vw);margin:0!important;text-align:left!important}
+  /* footer (mockup 12:45): tilted brace echoes on the left, full lockup bottom right; nothing cropped */
+  #foot{position:relative;z-index:1;background:#13161C;height:calc(590/1728*100vw);overflow:hidden;margin-bottom:0}
+  #footArt,#footKal{position:absolute;inset:0;width:100%;height:100%;display:block}
+  /* sponsors = mockup 12:47 (x1.293): static big emblems, text block, squares, field below */
+  #sponsors{height:calc(1364/1728*100vw)!important}
+  #sponsors .spEm{position:absolute;left:0;top:0;width:100vw;height:calc(1364/1728*100vw);overflow:visible;pointer-events:none;z-index:0}
+  #sponsors h2{left:calc(724/1728*100vw)!important;top:calc(185/1728*100vw)!important}
+  #sponsors .spcol{pointer-events:none}   /* the full-size text layer must not block dragging the emblems */
+  #sponsors .spcol *{pointer-events:auto}
+  #sponsors .spE{pointer-events:auto;cursor:grab;touch-action:none}
+  #sponsors .spE.drag{cursor:grabbing}
+  /* footer nav row: same type as the top nav */
+  #foot .fnav{position:absolute;left:0;top:0;padding:0;display:block;white-space:nowrap;line-height:1.2!important;z-index:2;font:500 12px/1 "SF Pro Rounded",ui-rounded,system-ui,sans-serif;letter-spacing:-0.02em;color:#FAFAFA}
+  #foot .fnav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0}
+  #foot .fnav a{color:inherit;text-decoration:none}
+  #foot .fnav a:hover{color:var(--orange)}
+  .tba .panel p{margin:0;color:#FAFAFA;font:300 calc(24/1728*100vw)/1.15 "SF Pro Rounded",ui-rounded,system-ui,sans-serif}
 
-      main {
-        width: min(40rem, calc(100% - 2.5rem));
-        padding: 2.75rem 2rem;
-        text-align: center;
-        background: rgba(12, 6, 8, 0.84);
-        border: 1px solid rgba(246, 241, 234, 0.16);
-      }
+  /* top nav: the compact mark stays pinned at the top once it has moved there (Frame 94 size/spot) */
+  #topnav{position:fixed;left:0;right:0;top:0;height:88px;padding:0 var(--pad);display:flex;align-items:center;z-index:20;pointer-events:none;opacity:0;transition:opacity .6s ease}
+  #topnav.shown{opacity:1}
+  #topnav .navLeft{display:flex;align-items:center;pointer-events:auto}
+  #topnav .tmark{display:block;height:34px;max-width:0;margin-right:0;opacity:0;overflow:hidden;transition:max-width .22s ease-out,margin-right .22s ease-out,opacity .22s ease-out;pointer-events:none}
+  #topnav.on .tmark{max-width:60px;margin-right:16px;opacity:1;pointer-events:auto}
+  #topnav .tm{height:100%;width:auto;display:block}
+  #topnav ul{position:absolute;right:var(--pad);display:flex;gap:32px;list-style:none;margin:0;padding:0;font:500 12px/1 "SF Pro Rounded",ui-rounded,system-ui,sans-serif;letter-spacing:-0.02em;pointer-events:auto} /* same face/size as the date line */
+  #topnav .navL{font:500 12px/1 "SF Pro Rounded",ui-rounded,system-ui,sans-serif;letter-spacing:-0.02em;color:#FAFAFA;pointer-events:auto;transition:color .15s}
+  #topnav .navL:hover{color:var(--orange)}
+  #topnav ul a{color:#FAFAFA;opacity:1;transition:color .15s,opacity .15s}
+  #topnav ul a:hover{color:var(--orange);opacity:1}
+  @media (max-width:900px){#topnav ul,#topnav .navL{display:none}}
 
-      p {
-        margin: 0;
-      }
+  /* phase 3 (Figma Frame 95, 1728 wide): about text left-aligned under the mark, orange emblem/asterisks left, orange braces right; all in vw so it scales with the frame */
+  #about{position:absolute;inset:0;pointer-events:none;z-index:2;transform:translateY(var(--aboutY,0px))}   /* about group centred in the viewport */
+  #about .deco{position:absolute;display:block;visibility:hidden}
+  #decoL{left:0;top:calc(127/1728*100vw);width:calc(744.3/1728*100vw);height:calc(349/1728*100vw);overflow:visible}
+  #decoR{left:calc(1625.1/1728*100vw);top:calc(77/1728*100vw);width:calc(102.9/1728*100vw)}
+  #bracesR{position:absolute;left:0;top:0;width:100vw;height:calc(100vw*500/1728);overflow:visible;visibility:hidden}
+  #about .para{position:absolute;left:calc(50vw - 58.5/1728*100vw);top:calc(213/1728*100vw);width:calc(533/1728*100vw);margin:0;text-align:left;
+    font:300 calc(24/1728*100vw)/1.15 "SF Pro Rounded",ui-rounded,system-ui,sans-serif;color:#FAFAFA;opacity:0}
+  /* theme band: emblem pulse (same mechanic as the Kaleidoscope post) with the theme text in the middle */
+  #theme{position:relative;z-index:3;margin-top:calc(527/1728*100vw + var(--aboutY,0px) - max(100vh,620px));height:calc(1219/1728*100vw);background:#13161C;overflow:hidden}
+  #band{position:absolute;left:calc(50vw - 1052/1728*100vw);   /* emblem ripple centre (band x 1052) on the page centre, so the pattern is symmetric around the text */top:0;width:calc(2195/1728*100vw);height:100%;display:block}
+  #theme .ttl{position:absolute;left:0;right:0;top:calc(466/1728*100vw);margin:0;text-align:center;font:500 calc(48/1728*100vw)/0.94 "SF Pro Rounded",ui-rounded,system-ui,sans-serif;
+    letter-spacing:-0.04em;text-transform:uppercase;color:#008FF7}
+  #theme .tx{position:absolute;left:calc(50vw - 308.5/1728*100vw);top:calc(558/1728*100vw);width:calc(617/1728*100vw);margin:0;text-align:center;
+    font:300 calc(24/1728*100vw)/1.15 "SF Pro Rounded",ui-rounded,system-ui,sans-serif;color:#FAFAFA}
 
-      .kicker {
-        font-family: system-ui, sans-serif;
-        font-size: 0.75rem;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
+  #kal{position:absolute;top:0;left:0;width:100%;height:calc(max(100vh,620px) + 60vh);opacity:0;z-index:0}
+  #dogs{position:absolute;top:0;left:0;width:100%;height:calc(max(100vh,620px) + 60vh);z-index:0;display:none;pointer-events:none}
+  body.dogmode #kal{visibility:hidden} body.dogmode #dogs{display:block}
+  #logo{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+  .chrome{position:absolute;left:0;right:0;opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
+  .ready .chrome{opacity:1;transform:none;pointer-events:auto}
+  .nav{top:0;height:88px;display:flex;align-items:center;padding:0 var(--pad);background:linear-gradient(var(--ink),rgba(19,22,28,0))}
+  .nav .mark{height:34px;width:auto;display:block}
+  #replay{display:none} /* no top-left mark */
+  .cta{display:flex;justify-content:center}.nav ul{display:flex;gap:44px;list-style:none;margin:0 auto;padding:0;font:15px/1 var(--mono);opacity:.8}
+  .nav ul a:hover{color:var(--orange)}
+  .btn{display:inline-block;background:var(--blue);color:var(--white);font:500 17px/1 var(--display);padding:14px 24px;border-radius:4px;transition:transform .15s,background .15s}
+  .btn:hover{transform:translateY(-1px);background:#1a9cff}
+  .hero-foot{bottom:0;display:flex;justify-content:space-between;align-items:center;padding:0 var(--pad) 42px;font:15px/1 var(--mono)}
+  .hero-foot .sub{font:500 15px/1 var(--sub);text-transform:uppercase;letter-spacing:.04em;opacity:.8}
+  .hero-foot .scroll{color:var(--orange)}
+  .hero-foot .date{opacity:.8}
+.syms{display:flex;justify-content:center;gap:0}
+  /* same hierarchy + face as the symbol switcher */
+  .credit{display:flex;justify-content:center;align-items:center;gap:7px;font:500 12px/1 "SF Pro Rounded",ui-rounded,system-ui,sans-serif;letter-spacing:-0.02em;color:#FAFAFA}
+  .credit{gap:4px}
+  .credit a{display:flex;align-items:center;gap:7px;color:inherit;transition:color .15s}
+  .credit a:hover{color:inherit}
+  .credit svg{width:13px;height:auto;display:block}
+  .credit .dog{all:unset;cursor:pointer;margin-left:0;padding:2px;color:inherit;transition:color .15s,transform .2s}
+  .credit .dog:hover{color:inherit;transform:rotate(-8deg)}
+  .credit .dog.on{color:#008FF7}
+  /* techy: mono, square, no outlines, low contrast */
+  .syms button{all:unset;cursor:pointer;font:500 12px/1 "SF Pro Rounded",ui-rounded,system-ui,sans-serif;color:rgba(250,250,250,.28);width:26px;height:22px;display:grid;place-items:center;flex:none;border-radius:0;transition:color .12s,background .12s}
+  .syms button{display:flex!important;align-items:center;justify-content:center}
+  .syms button span+span{margin-left:3px}
+  .syms button[data-s="star"]{padding-top:4px;box-sizing:border-box} /* * sits high in the font; drop it to optical centre */
+  .syms button:hover{color:rgba(250,250,250,.55);background:rgba(0,143,247,.06)}
+  .syms button[aria-checked="true"]{background:rgba(0,143,247,.1);color:rgba(250,250,250,.6)}
 
-      h1 {
-        margin: 0.8rem 0 0;
-        font-size: clamp(2.6rem, 8vw, 4.6rem);
-        font-weight: 500;
-        letter-spacing: -0.03em;
-        line-height: 0.95;
-      }
+  @media (max-width:900px){
+    :root{--pad:24px}
+    .nav ul{display:none}
+    .hero-foot .sub{display:none}
+  }
 
-      h1 span {
-        color: var(--red);
-      }
+  /* ============ readable minimums at every width (the 1728 frame scales down; type and logos stop shrinking) ============ */
+  #about .para,#theme .tx,.tbd .tbdTx,.tba .panel p{font-size:max(15px,calc(24/1728*100vw))}
+  .tba h2,#theme .ttl,.tbd h2{font-size:max(26px,calc(48/1728*100vw))}
+  #foot .fnav{font-size:max(9px,calc(12/1728*100vw))!important}
 
-      .lede {
-        margin-top: 1.1rem;
-        font-family: system-ui, sans-serif;
-        font-size: 1.05rem;
-        line-height: 1.5;
-        color: var(--muted);
-      }
 
-      .sponsors {
-        width: min(64rem, 100%);
-        padding: 1.75rem 1.5rem 2rem;
-        text-align: center;
-        background: rgba(12, 6, 8, 0.84);
-        border: 1px solid rgba(246, 241, 234, 0.16);
-      }
+  /* phones: about = mark, snowflake/asterisk row, paragraph, frame/brace row (mockup 1:13) */
+  @media (max-width:700px){
+    #about{display:flex;flex-direction:column;align-items:center;justify-content:center;transform:none!important}
+    #about #decoL,#about #decoR,#about #bracesR{display:none!important}
+    #about .mSpacer{display:block;height:calc(84/774*100vw);margin-bottom:calc(6/774*100vw)}
+    #about .mRow{display:block;width:100vw;height:min(calc(100vw*360/774),21vh);overflow:visible;visibility:hidden}
+    #about .para{position:static!important;width:76vw!important;margin:28px 0!important;text-align:center!important;font-size:15px;line-height:1.3}
+  }
 
-      .sponsors h2,
-      .sponsors h3 {
-        font-family: system-ui, sans-serif;
-        font-weight: 600;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
+  /* the hand-set break before "and" only holds at the designed size; once the text hits its 15px minimum it flows naturally */
+  @media (max-width:1100px){#about .para br.lb,#theme .tx br.lb{display:none}}
 
-      .sponsors h2 {
-        margin: 0;
-        font-size: 0.8rem;
-        color: var(--muted);
-      }
+  /* no orphans anywhere: browsers that support it rebalance the last lines */
+  #about .para,#theme .tx,.tbd .tbdTx{text-wrap:pretty}
 
-      .sponsors h3 {
-        margin: 0 0 0.85rem;
-        font-size: 0.68rem;
-        color: var(--ink);
-      }
+  /* ============ mobile (phones): readable type, sections reflow instead of shrinking the 1728 frame ============ */
+  @media (max-width:700px){
+    #about .para{left:24px;width:calc(100vw - 48px);top:calc(560/1728*100vw);font-size:16px;text-align:center}
+    #theme{height:980px;margin-top:0!important}   /* phones: the about step is taller, so the band starts after it instead of sliding up over its last row */
+    #band{height:100%;width:1765px;left:calc(50vw - 846px)}   /* 980 tall keeps the band's 2195:1219 aspect */
+    #theme .ttl{top:300px;font-size:30px}
+    #theme .tx{left:12vw;width:76vw;top:350px;font-size:15px;line-height:1.3}
+    .tba h2{font-size:28px}
+    #sponsors{height:auto!important;padding:56px 24px 40px!important}
+    #sponsors .spEm{display:none}
+    #sponsors .spcol{position:static!important;inset:auto}
+    #sponsors h2{position:static!important;text-align:center!important;margin:0 0 32px!important}
+    #foot .fnav{font-size:9px!important}
+  }
+  .mRow,.mSpacer{display:none}
 
-      .tier {
-        margin-top: 1.5rem;
-      }
+  /* ============ sponsors: styles the GENERATED block (scripts/sync-local.ts in tartanhacks-history): div.tier > h3 + ul > li > a > img ============ */
+  #sponsors{height:auto!important;min-height:calc(1364/1728*100vw);padding:calc(185/1728*100vw) 0 calc(140/1728*100vw)!important;box-sizing:border-box}
+  #sponsors .spcol{position:relative!important;inset:auto!important;width:auto!important;margin:0 0 0 calc(724/1728*100vw)!important;z-index:1;pointer-events:none}
+  #sponsors .spcol *{pointer-events:auto}
+  #sponsors h2{position:static!important;margin:0 0 calc(70/1728*100vw)!important;text-align:left!important}
+  #sponsors .tier{margin:0 0 calc(64/1728*100vw)}
+  #sponsors .tier h3{margin:0 0 calc(28/1728*100vw);color:#008FF7;font:300 max(15px,calc(25/1728*100vw))/1.15 "SF Pro Rounded",ui-rounded,system-ui,sans-serif}
+  #sponsors .tier ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:calc(449/1728*100vw) calc(256/1728*100vw) max-content;justify-content:start}
+  #sponsors .tier--title ul{grid-auto-rows:calc(110/1728*100vw)}
+  #sponsors .tier--premier ul{grid-auto-rows:calc(87/1728*100vw)}
+  #sponsors .tier--partner ul{grid-auto-rows:calc(66/1728*100vw)}
+  #sponsors .tier li{display:flex;align-items:center;justify-content:flex-start}
+  #sponsors .tier a{display:flex;align-items:center;gap:calc(12/1728*100vw)}
+  /* every logo in white; white parts knocked out stay readable on the dark ground */
+  #sponsors .tier img{display:block;width:auto;filter:grayscale(1) brightness(.6) contrast(4) invert(1)}
+  #sponsors .tier .wm{color:#FAFAFA;font:400 max(18px,calc(40/1728*100vw))/1 Georgia,"Times New Roman",serif}
+  .tIcon{display:none}
+  @media (max-width:700px){
+    #sponsors{min-height:0;padding:56px 24px 40px!important}
+    #sponsors .spcol{margin:0!important}
+    #sponsors h2{text-align:center!important;margin:0 0 32px!important}
+    #sponsors .tier{margin:0 0 36px}
+    #sponsors .tier h3{font-size:16px;text-align:center;margin:0 0 16px}
+    #sponsors .tIcon{display:block;width:30px;height:30px;margin:0 auto 10px}
+    #sponsors .tier ul{display:flex;flex-wrap:wrap;justify-content:flex-start;max-width:340px;margin:0 auto}
+    #sponsors .tier li{width:50%;justify-content:center;height:58px}
+    #sponsors .tier--title li{width:100%;height:72px}
+    #sponsors .tier--partner li{height:42px}
+    #sponsors .tier .wm{font-size:20px}
+  }
+</style>
+</head>
+<body class="locked">
 
-      .tier ul {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.75rem;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
+<!-- shared logo pieces (stage space of the Figma storyboard frames, 1822x1182) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="p-brace" d="M118.2 396.6C128.6 399.9 154.3 402 167.2 402H173.0C177.5 402 181.4 400.2 184.7 396.6C188.2 393.4 190 389.5 190 385.0C190 380.4 188.2 376.3 184.7 372.8C181.4 369.5 177.5 367.9 173.0 367.9H165.7C156.7 367.9 136.0 366.3 131.8 364.0C127.9 361.7 125.5 359.0 124.5 355.7C123.5 352.5 123.1 349.6 123.1 347.0V238.8C123.1 224.2 119.3 212.4 111.9 203.3C104.5 193.9 93.6 186.6 79.4 181.4C93.6 176.2 104.5 169.0 111.9 159.9C119.3 150.5 123.1 138.5 123.1 123.9L124.3 16.2C124.4 7.3 117.2 0 108.3 0H102.5C93.7 0 86.6 7.0 86.5 15.8L85.2 122.4C85.2 127.6 84.4 132.8 82.8 138.0C81.5 143.2 77.8 147.9 71.6 152.1C65.5 156.0 31.1 159.3 16.5 161.9C11.0 162.8 6.8 165.1 3.9 168.7C1.3 172.3 0 176.5 0 181.4C0 186.2 1.3 190.4 3.9 194.0C6.8 197.6 11.0 199.9 16.5 200.8C31.1 203.1 65.5 206.4 71.6 210.6C77.8 214.8 81.5 219.5 82.8 224.7C84.4 229.6 85.2 234.8 85.2 240.3V343.1C85.2 359.0 88.1 371.2 94.0 379.6C100.1 388.0 108.2 393.7 118.2 396.6Z"/>
+    <path id="p-rb" d="M88.2 402C94.7 402 100.3 399.7 105.0 395.0C109.7 390.3 112 384.7 112 378.2L112 23.8C112 17.3 109.7 11.7 105.0 7.0C100.3 2.3 94.7 0 88.2 0L19.5 0C14.1 0 9.6 2.0 6.0 5.9C2.0 9.5 0 14.0 0 19.4C0 24.8 2.0 29.5 6.0 33.5C9.6 37.1 14.1 38.9 19.5 38.9L69.3 38.9L69.3 363.7H19.5C14.1 363.7 9.6 365.5 6.0 369.1C2.0 373.0 0 377.5 0 382.6C0 387.6 2.0 392.1 6.0 396.1C9.6 400.0 14.1 402 19.5 402H88.2Z"/>
+    <path id="p-lb" d="M23.8 402C17.3 402 11.7 399.7 7.0 395.0C2.3 390.3 0 384.7 0 378.2L0 23.8C0 17.3 2.3 11.7 7.0 7.0C11.7 2.3 17.3 0 23.8 0L92.5 0C97.9 0 102.4 2.0 106.0 5.9C110.0 9.5 112 14.0 112 19.4C112 24.8 110.0 29.5 106.0 33.5C102.4 37.1 97.9 38.9 92.5 38.9L42.7 38.9L42.7 363.7H92.5C97.9 363.7 102.4 365.5 106.0 369.1C110.0 373.0 112 377.5 112 382.6C112 387.6 110.0 392.1 106.0 396.1C102.4 400.0 97.9 402 92.5 402H23.8Z"/>
+    <rect id="p-dash" width="129" height="38" rx="19"/>
+    <rect id="p-dia" x="-100" y="-100" width="200" height="200" rx="30" transform="rotate(45)"/>
+    <path id="p-ob" d="M122.081 392.98C110.72 392.98 100.472 391.569 91.4123 388.747C82.5755 386.222 75.5208 381.247 70.0999 373.821C64.976 366.469 62.4512 355.776 62.4512 341.889V251.887C62.4512 247.06 61.7086 242.53 60.2977 238.298C59.1838 233.694 55.8421 229.609 50.4955 225.896C45.0745 222.183 36.0149 219.362 23.1681 217.357C18.3412 216.54 14.7025 214.535 12.1034 211.416C9.80139 208.297 8.6875 204.584 8.6875 200.351C8.6875 196.044 9.80139 192.331 12.1034 189.212C14.7025 186.093 18.3412 184.088 23.1681 183.272C36.0149 180.97 45.0745 178.148 50.4955 174.732C55.8421 171.019 59.1838 166.935 60.2977 162.405C61.7086 157.801 62.4512 153.271 62.4512 148.741V58.8131C62.4512 44.8523 64.976 34.2332 70.0999 26.8073C75.5208 19.4557 82.5755 14.4803 91.4123 11.8812C100.472 9.05936 110.72 7.64844 122.081 7.64844H127.205C131.215 7.64844 134.631 9.20788 137.453 12.3268C140.572 15.1486 142.131 18.5645 142.131 22.5745C142.131 26.5103 140.572 30.0747 137.453 33.1936C134.631 36.0155 131.215 37.5007 127.205 37.5007H120.819C112.873 37.5007 107.007 38.466 103.368 40.471C99.9521 42.476 97.7986 44.8523 96.9818 47.6742C96.0907 50.2733 95.6451 52.7981 95.6451 55.3971V150.003C95.6451 162.776 92.3777 173.321 85.8429 181.564C79.3081 189.509 69.8029 195.747 57.3273 200.351C69.8029 204.881 79.3081 211.267 85.8429 219.51C92.3777 227.456 95.6451 237.852 95.6451 250.625V345.231C95.6451 347.533 96.0907 350.132 96.9818 352.954C97.7986 355.776 99.9521 358.226 103.368 360.157C107.007 362.162 112.873 363.202 120.819 363.202H127.205C131.215 363.202 134.631 364.613 137.453 367.435C140.572 370.553 142.131 374.118 142.131 378.054C142.131 382.064 140.572 385.48 137.453 388.301C134.631 391.42 131.215 392.98 127.205 392.98H122.081Z" transform="translate(-8 -7)"/>
+    <path id="p-ast" d="M549.507 178.95C549.507 186.608 553.097 189.958 560.754 189.718L623.208 187.325L590.186 236.858C585.64 243.558 587.075 248.822 594.015 252.651C598.083 254.804 599.04 255.522 602.868 257.437C609.808 261.265 614.354 260.069 617.943 253.129L646.419 200.247L675.133 253.129C678.722 260.069 683.269 261.265 690.447 257.676C694.276 255.522 695.233 255.044 699.301 252.89C706.719 248.822 707.915 243.558 703.369 236.619L670.587 187.325L733.041 189.718C740.698 189.958 744.287 186.608 744.287 178.95C744.287 174.643 744.287 173.447 744.287 169.14C744.287 161.482 740.698 158.132 733.041 158.372L670.587 160.525L703.369 111.471C707.915 104.532 706.719 99.2677 699.301 95.1998C695.233 93.0463 694.276 92.5677 690.447 90.4141C683.269 86.8248 678.722 88.0212 675.133 94.9605L646.419 147.843L617.943 94.9605C614.354 88.0212 609.808 86.8248 602.868 90.6534C599.04 92.5677 598.083 93.2855 594.015 95.4391C587.075 99.2677 585.64 104.532 590.186 111.232L623.208 160.525L560.754 158.372C553.097 158.132 549.507 161.482 549.507 169.14C549.507 173.447 549.507 174.643 549.507 178.95Z" transform="translate(-646.9 -174)"/>
+  </defs>
+</svg>
 
-      .tier li {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-sizing: border-box;
-        width: 10.5rem;
-        height: 5rem;
-        padding: 0.75rem 1rem;
-        background: #f6f1ea;
-      }
+<canvas id="kal" aria-hidden="true"></canvas>
+<svg id="dogs" aria-hidden="true"><defs><path id="dogp" d="M0.776274 12.8707H0C0 11.5663 0.240275 10.2984 0.711585 9.11254C0.896412 8.65646 1.10896 8.21862 1.35848 7.7899L1.46013 7.61659L1.66344 7.59834C2.06082 7.57098 2.68923 7.48888 3.40082 7.23348C4.43585 6.86861 5.27681 6.28482 5.90523 5.50036C6.39502 4.88921 6.73695 4.18684 6.92178 3.40238L6.09005 0.519935L6.87557 0L7.09736 0.16419C7.60564 0.538178 8.14163 0.893923 8.69612 1.19494C9.04729 1.39561 9.41694 1.57805 9.7866 1.74224C10.4982 1.71487 11.219 1.6419 11.9214 1.54156C12.7993 1.41386 13.6772 1.24055 14.5367 1.0125L14.8878 0.921288L15.008 1.26791C15.2205 1.90643 15.3129 2.56319 15.276 3.22907C15.2482 3.85846 15.1004 4.46961 14.8509 5.04428L14.1393 4.74326C14.3518 4.25069 14.472 3.72164 14.4997 3.18346C14.5274 2.7365 14.4812 2.28954 14.3703 1.8517C13.6033 2.04325 12.8178 2.19832 12.0322 2.30778C11.2745 2.41724 10.4982 2.48109 9.72191 2.51758H9.62949L9.54632 2.48109C9.13046 2.28954 8.7146 2.08886 8.30798 1.86082C7.88288 1.62366 7.45778 1.35913 7.05116 1.07636L7.73502 3.38414L7.71653 3.47535C7.50398 4.41488 7.1066 5.25408 6.5244 5.97469C5.80357 6.87773 4.84247 7.53449 3.66882 7.95409C2.98496 8.19125 2.37503 8.30071 1.93144 8.34632C1.74662 8.68382 1.58027 9.03957 1.43241 9.39531C0.998067 10.4899 0.776274 11.6575 0.776274 12.8707Z M2.84659 12.8704V12.7153C2.84659 12.3322 2.94824 12.0403 3.14231 11.8578C3.44728 11.5842 3.9001 11.6024 3.92783 11.6024H3.93707H9.5096H9.52809H9.55581C9.58354 11.6024 9.95319 11.5751 10.2212 11.8214C10.4522 12.0312 10.5724 12.3778 10.5724 12.8704H11.3486C11.3486 12.1497 11.1361 11.6024 10.7295 11.2376C10.2397 10.8089 9.63898 10.8271 9.49112 10.8362H3.98327C3.84465 10.8271 3.15155 10.818 2.62479 11.2832C2.25514 11.6116 2.07031 12.095 2.07031 12.7062V12.8612H2.84659V12.8704Z M12.0135 7.41585C12.531 9.1672 12.7713 11.0007 12.7435 12.8706H13.5198C13.5475 10.9277 13.2888 9.02126 12.762 7.19693C12.6511 6.82294 12.531 6.44895 12.3924 6.08408L14.0558 6.75909L14.3515 6.0476L12.0597 5.11719L11.459 5.81956L11.5422 6.02935C11.7177 6.48544 11.8748 6.95064 12.0135 7.41585Z"/></defs><g id="dogrings"></g></svg>
+<nav id="topnav" aria-label="Top"><div class="navLeft"><a class="tmark" href="#top" title="Back to top"><svg class="tm" viewBox="0 0 534 384" fill="none" aria-label="TartanHacks"><rect x="126.924" y="148.655" width="112.216" height="35.7954" rx="17.8977" fill="#FAFAFA"/><path d="M115.905 377.911C126.053 381.099 151.246 383.171 163.931 383.171H169.64C174.08 383.171 177.885 381.418 181.057 377.911C184.545 374.723 186.29 370.898 186.29 366.435C186.29 361.971 184.545 357.987 181.057 354.48C177.885 351.292 174.08 349.698 169.64 349.698H162.504C153.625 349.698 133.347 348.104 129.224 345.872C125.419 343.641 123.04 340.931 122.089 337.743C121.137 334.555 120.662 331.686 120.662 329.136V222.978C120.662 208.632 117.015 196.996 109.72 188.07C102.426 178.825 91.8022 171.652 77.8482 166.552C91.8022 161.451 102.426 154.438 109.72 145.511C117.015 136.266 120.662 124.471 120.662 110.126L122.457 12.907C122.541 5.80331 116.814 0 109.72 0H98.091C91.1152 0 85.437 5.61948 85.3541 12.6053L83.5567 108.691C83.5567 113.792 82.7638 118.892 81.1781 123.993C79.9096 129.094 76.2625 133.716 70.237 137.86C64.2114 141.686 30.4451 144.874 16.1739 147.424C10.7826 148.381 6.65985 150.612 3.80563 154.119C1.26854 157.626 0 161.77 0 166.552C0 171.334 1.26854 175.478 3.80563 178.985C6.65985 182.491 10.7826 184.723 16.1739 185.679C30.4451 187.911 64.2114 191.099 70.237 195.243C76.2625 199.387 79.9096 204.01 81.1781 209.11C82.7638 213.892 83.5567 218.993 83.5567 224.413V325.31C83.5567 340.931 86.4109 352.886 92.1193 361.174C98.1449 369.463 106.073 375.042 115.905 377.911Z" fill="#FAFAFA"/><path d="M306.083 383.16C312.209 383.16 317.485 380.94 321.91 376.499C326.334 372.058 328.547 366.763 328.547 360.614L328.547 24.171C328.547 18.0221 326.334 12.7272 321.91 8.28632C317.485 3.84544 312.209 1.625 306.083 1.625L241.243 1.62501C236.138 1.62501 231.883 3.50385 228.479 7.26153C224.735 10.6776 222.863 14.9477 222.863 20.0717C222.863 25.1958 224.735 29.6367 228.479 33.3944C231.883 36.8105 236.138 38.5185 241.243 38.5185L288.213 38.5185L288.213 346.779H241.243C236.138 346.779 231.883 348.487 228.479 351.903C224.735 355.661 222.863 359.931 222.863 364.714C222.863 369.496 224.735 373.766 228.479 377.524C231.883 381.281 236.138 383.16 241.243 383.16H306.083Z" fill="#FAFAFA"/><path d="M450.464 383.16C444.338 383.16 439.062 380.94 434.637 376.499C430.212 372.058 428 366.763 428 360.614L428 24.171C428 18.0221 430.212 12.7272 434.637 8.28632C439.062 3.84544 444.338 1.625 450.464 1.625L515.304 1.62501C520.409 1.62501 524.664 3.50385 528.068 7.26153C531.812 10.6776 533.684 14.9477 533.684 20.0717C533.684 25.1958 531.812 29.6367 528.068 33.3944C524.664 36.8105 520.409 38.5185 515.304 38.5185L468.333 38.5185L468.333 346.779H515.304C520.409 346.779 524.664 348.487 528.068 351.903C531.812 355.661 533.684 359.931 533.684 364.714C533.684 369.496 531.812 373.766 528.068 377.524C524.664 381.281 520.409 383.16 515.304 383.16H450.464Z" fill="#FAFAFA"/><path d="M410.397 159.62L385.937 135.159C381.983 131.205 375.572 131.205 371.618 135.159L347.158 159.62C343.204 163.574 343.204 169.984 347.158 173.938L371.618 198.399C375.572 202.353 381.983 202.353 385.937 198.399L410.397 173.938C414.351 169.984 414.351 163.574 410.397 159.62Z" fill="#008FF7"/></svg></a><a class="navL" href="#about" data-go="about">about</a></div><ul><li><a href="#schedule">schedule</a></li><li><a href="#speakers">speakers</a></li><li><a href="#prizes">prizes</a></li><li><a href="#sponsors">sponsors</a></li></ul></nav>
+<div id="stage">
+<header class="hero" id="hero">
+  <svg id="logo" aria-label="TartanHacks 2027" role="img"><g id="cam"></g></svg>
+  <div id="about">
+    <svg id="decoL" class="deco" viewBox="0 0 745 349" aria-hidden="true"><defs>
+<path id="dl-s0" d="M427.254 226.988C431.083 233.619 435.867 234.725 442.378 230.69L495.269 197.39L491.437 256.798C490.85 264.873 494.725 268.714 502.649 268.56C507.249 268.391 508.437 268.535 512.71 268.278C520.634 268.124 523.973 264.815 523.611 257.01L521.83 196.975L573.139 228.416C579.717 232.631 584.253 231.393 588.675 224.696C590.914 220.916 591.504 220.023 593.95 216.124C598.34 208.893 596.744 203.735 589.337 199.999L536.3 173.701L591.583 144.546C598.334 140.925 599.767 136.229 595.939 129.598C593.785 125.868 593.187 124.831 591.033 121.101C587.205 114.47 582.421 113.363 575.91 117.399L522.9 150.491L526.763 91.6182C527.231 83.3353 523.563 79.3745 515.104 79.5605C510.505 79.7294 509.437 79.7935 505.044 79.8428C497.033 80.3236 493.693 83.633 494.055 91.4373L495.629 151.592L444.527 120.032C437.949 115.817 433.413 117.054 429.318 123.84C426.96 127.412 426.49 128.512 424.043 132.411C419.948 139.196 421.337 144.473 428.624 148.002L481.868 174.181L426.705 203.543C419.954 207.164 418.521 211.86 422.349 218.491C424.503 222.221 425.101 223.257 427.254 226.988Z"/>
+</defs><g class="lp" data-k="-1"><path d="M159.78 178.95C159.78 186.608 156.191 189.958 148.533 189.718L86.0794 187.325L119.101 236.858C123.647 243.558 122.212 248.822 115.272 252.651C111.205 254.804 110.247 255.522 106.419 257.437C99.4794 261.265 94.933 260.069 91.3437 253.129L62.8685 200.247L34.154 253.129C30.5647 260.069 26.0182 261.265 18.8396 257.676C15.011 255.522 14.0539 255.044 9.98601 252.89C2.5681 248.822 1.37166 243.558 5.91812 236.619L38.7005 187.325L-23.7535 189.718C-31.4107 189.958 -35 186.608 -35 178.95C-35 174.643 -35 173.447 -35 169.14C-35 161.482 -31.4107 158.132 -23.7535 158.372L38.7005 160.525L5.91811 111.471C1.37166 104.532 2.56809 99.2677 9.986 95.1998C14.0539 93.0463 15.011 92.5677 18.8396 90.4141C26.0182 86.8248 30.5647 88.0212 34.154 94.9605L62.8685 147.843L91.3437 94.9605C94.933 88.0212 99.4794 86.8248 106.419 90.6534C110.247 92.5677 111.205 93.2855 115.272 95.4391C122.212 99.2677 123.647 104.532 119.101 111.232L86.0794 160.525L148.533 158.372C156.191 158.132 159.78 161.482 159.78 169.14C159.78 173.447 159.78 174.643 159.78 178.95Z" fill="#FF5320"/><path d="M313.094 178.95C313.094 186.608 309.505 189.958 301.848 189.718L239.394 187.325L272.415 236.858C276.962 243.558 275.526 248.822 268.587 252.651C264.519 254.804 263.562 255.522 259.733 257.437C252.794 261.265 248.247 260.069 244.658 253.129L216.183 200.247L187.468 253.129C183.879 260.069 179.333 261.265 172.154 257.676C168.325 255.522 167.368 255.044 163.3 252.89C155.883 248.822 154.686 243.558 159.233 236.619L192.015 187.325L129.561 189.718C121.904 189.958 118.314 186.608 118.314 178.95C118.314 174.643 118.314 173.447 118.314 169.14C118.314 161.482 121.904 158.132 129.561 158.372L192.015 160.525L159.233 111.471C154.686 104.532 155.883 99.2677 163.3 95.1998C167.368 93.0463 168.325 92.5677 172.154 90.4141C179.333 86.8248 183.879 88.0212 187.468 94.9605L216.183 147.843L244.658 94.9605C248.247 88.0212 252.794 86.8248 259.733 90.6534C263.562 92.5677 264.519 93.2855 268.587 95.4391C275.526 99.2677 276.962 104.532 272.415 111.232L239.394 160.525L301.848 158.372C309.505 158.132 313.094 161.482 313.094 169.14C313.094 173.447 313.094 174.643 313.094 178.95Z" fill="#FF5320"/><path d="M134.144 194.782C126.487 194.782 123.137 191.193 123.376 183.536L125.769 121.082L76.2364 154.104C69.5364 158.65 64.2721 157.214 60.4435 150.275C58.2899 146.207 57.572 145.25 55.6577 141.421C51.8291 134.482 53.0255 129.936 59.9649 126.346L112.847 97.871L59.9649 69.1566C53.0255 65.5672 51.8291 61.0208 55.4184 53.8422C57.572 50.0136 58.0506 49.0564 60.2042 44.9885C64.2721 37.5706 69.5364 36.3742 76.4757 40.9207L125.769 73.703L123.376 11.249C123.137 3.59185 126.487 0.00253651 134.144 0.00253651C138.451 0.00253651 139.648 0.00253651 143.955 0.00253651C151.612 0.00253651 154.962 3.59185 154.723 11.249L152.569 73.703L201.623 40.9207C208.562 36.3742 213.827 37.5706 217.895 44.9885C220.048 49.0564 220.527 50.0136 222.68 53.8422C226.27 61.0208 225.073 65.5672 218.134 69.1566L165.251 97.871L218.134 126.346C225.073 129.936 226.27 134.482 222.441 141.421C220.527 145.25 219.809 146.207 217.655 150.275C213.827 157.214 208.562 158.65 201.862 154.104L152.569 121.082L154.723 183.536C154.962 191.193 151.612 194.782 143.955 194.782C139.648 194.782 138.451 194.782 134.144 194.782Z" fill="#FF5320"/><path d="M134.144 348.095C126.487 348.095 123.137 344.506 123.376 336.848L125.769 274.394L76.2364 307.416C69.5364 311.962 64.2721 310.527 60.4435 303.587C58.2899 299.52 57.572 298.562 55.6577 294.734C51.8291 287.794 53.0255 283.248 59.9649 279.659L112.847 251.184L59.9649 222.469C53.0255 218.88 51.8291 214.333 55.4184 207.155C57.572 203.326 58.0506 202.369 60.2042 198.301C64.2721 190.883 69.5364 189.687 76.4757 194.233L125.769 227.016L123.376 164.562C123.137 156.904 126.487 153.315 134.144 153.315C138.451 153.315 139.648 153.315 143.955 153.315C151.612 153.315 154.962 156.904 154.723 164.562L152.569 227.016L201.623 194.233C208.562 189.687 213.827 190.883 217.895 198.301C220.048 202.369 220.527 203.326 222.68 207.155C226.27 214.333 225.073 218.88 218.134 222.469L165.251 251.184L218.134 279.659C225.073 283.248 226.27 287.794 222.441 294.734C220.527 298.562 219.809 299.52 217.655 303.587C213.827 310.527 208.562 311.962 201.862 307.416L152.569 274.394L154.723 336.848C154.962 344.506 151.612 348.095 143.955 348.095C139.648 348.095 138.451 348.095 134.144 348.095Z" fill="#FF5320"/><path d="M182.23 85.7548L49.8922 218.093C44.9089 223.076 44.9089 231.156 49.8922 236.139L76.9613 263.208C81.9446 268.191 90.0241 268.191 95.0074 263.208L227.345 130.87C232.329 125.887 232.329 117.807 227.345 112.824L200.276 85.7548C195.293 80.7715 187.213 80.7715 182.23 85.7548Z" fill="#B9B0D7"/><path d="M76.9613 85.7541L49.8922 112.823C44.9089 117.807 44.9089 125.886 49.8922 130.869L182.23 263.207C187.213 268.191 195.293 268.191 200.276 263.207L227.345 236.138C232.329 231.155 232.329 223.075 227.345 218.092L95.0074 85.7541C90.0241 80.7708 81.9446 80.7708 76.9613 85.7541Z" fill="#B9B0D7"/><path d="M85.4941 141.605L85.4941 209.163C85.4941 220.083 94.2362 228.936 105.02 228.936L171.734 228.936C182.518 228.936 191.26 220.083 191.26 209.163L191.26 141.605C191.26 130.684 182.518 121.832 171.734 121.832L105.02 121.832C94.2362 121.832 85.4941 130.684 85.4941 141.605Z" fill="#5B00FF"/><path d="M132.759 150.689L113.89 169.558C110.84 172.608 110.84 177.553 113.89 180.603L132.759 199.472C135.809 202.522 140.754 202.522 143.804 199.472L162.673 180.603C165.723 177.553 165.723 172.608 162.673 169.558L143.804 150.689C140.754 147.639 135.809 147.639 132.759 150.689Z" fill="#FF1FBF"/><path d="M9.18504 60.2479C9.18504 69.1207 16.3779 76.3136 25.2507 76.3136C34.1236 76.3136 41.3164 69.1207 41.3164 60.2479C41.3164 51.3751 34.1236 44.1822 25.2507 44.1822C16.3779 44.1822 9.18504 51.3751 9.18504 60.2479Z" fill="#008FF7"/><path d="M9.18504 287.846C9.18504 296.718 16.3779 303.911 25.2507 303.911C34.1236 303.911 41.3164 296.718 41.3164 287.846C41.3164 278.973 34.1236 271.78 25.2507 271.78C16.3779 271.78 9.18504 278.973 9.18504 287.846Z" fill="#008FF7"/><path d="M243.472 60.2479C243.472 69.1207 250.665 76.3136 259.538 76.3136C268.411 76.3136 275.604 69.1207 275.604 60.2479C275.604 51.3751 268.411 44.1822 259.538 44.1822C250.665 44.1822 243.472 51.3751 243.472 60.2479Z" fill="#008FF7"/><path d="M243.472 287.846C243.472 296.718 250.665 303.911 259.538 303.911C268.411 303.911 275.604 296.718 275.604 287.846C275.604 278.973 268.411 271.78 259.538 271.78C250.665 271.78 243.472 278.973 243.472 287.846Z" fill="#008FF7"/></g><g class="lp" data-k="0"><g transform="translate(16.5 0) translate(363.4 174) scale(0.86) translate(-363.4 -174)"><mask id="dl-s2" maskUnits="userSpaceOnUse" x="231.314" y="46.4247" width="263.571" height="255.519" fill="black">
+<rect fill="white" x="231.314" y="46.4247" width="263.571" height="255.519"/>
+<path d="M281.254 226.984C285.083 233.615 289.867 234.722 296.378 230.686L349.269 197.386L345.437 256.794C344.85 264.869 348.725 268.71 356.649 268.556C361.249 268.388 362.437 268.531 366.71 268.274C374.634 268.12 377.973 264.811 377.611 257.007L375.83 196.971L427.139 228.412C433.717 232.627 438.253 231.39 442.675 224.692C444.914 220.912 445.504 220.019 447.95 216.12C452.34 208.889 450.744 203.731 443.337 199.995L390.3 173.697L445.583 144.542C452.334 140.921 453.767 136.225 449.939 129.594C447.785 125.864 447.187 124.827 445.033 121.097C441.205 114.466 436.421 113.359 429.91 117.395L376.9 150.487L380.763 91.6142C381.231 83.3314 377.563 79.3706 369.104 79.5566C364.505 79.7255 363.437 79.7896 359.044 79.8389C351.033 80.3197 347.693 83.6291 348.055 91.4334L349.629 151.588L298.527 120.028C291.949 115.813 287.413 117.05 283.318 123.836C280.96 127.408 280.49 128.508 278.043 132.407C273.948 139.192 275.337 144.469 282.624 147.998L335.868 174.177L280.705 203.539C273.954 207.16 272.521 211.856 276.349 218.487C278.503 222.217 279.101 223.254 281.254 226.984Z"/>
+</mask><path d="M281.254 226.984C285.083 233.615 289.867 234.722 296.378 230.686L349.269 197.386L345.437 256.794C344.85 264.869 348.725 268.71 356.649 268.556C361.249 268.388 362.437 268.531 366.71 268.274C374.634 268.12 377.973 264.811 377.611 257.007L375.83 196.971L427.139 228.412C433.717 232.627 438.253 231.39 442.675 224.692C444.914 220.912 445.504 220.019 447.95 216.12C452.34 208.889 450.744 203.731 443.337 199.995L390.3 173.697L445.583 144.542C452.334 140.921 453.767 136.225 449.939 129.594C447.785 125.864 447.187 124.827 445.033 121.097C441.205 114.466 436.421 113.359 429.91 117.395L376.9 150.487L380.763 91.6142C381.231 83.3314 377.563 79.3706 369.104 79.5566C364.505 79.7255 363.437 79.7896 359.044 79.8389C351.033 80.3197 347.693 83.6291 348.055 91.4334L349.629 151.588L298.527 120.028C291.949 115.813 287.413 117.05 283.318 123.836C280.96 127.408 280.49 128.508 278.043 132.407C273.948 139.192 275.337 144.469 282.624 147.998L335.868 174.177L280.705 203.539C273.954 207.16 272.521 211.856 276.349 218.487C278.503 222.217 279.101 223.254 281.254 226.984Z" stroke-width="4" stroke="#FF5320" mask="url(#dl-s2)"/></g></g><g class="lp" data-k="1"><g transform="translate(-17 0) translate(530 174) scale(0.86) translate(-509.4 -174) rotate(90 509.4 174)"><use xlink:href="#dl-s0" fill="#FF5320" fill-opacity="0.49" stroke="#FF5320" stroke-opacity="0.8" stroke-width="2" stroke-linejoin="round"/></g></g><g class="lp" data-k="2"><g transform="translate(-56 0) translate(697 174) scale(0.86) translate(-646.9 -174) rotate(90 646.9 174)"><path d="M549.507 178.95C549.507 186.608 553.097 189.958 560.754 189.718L623.208 187.325L590.186 236.858C585.64 243.558 587.075 248.822 594.015 252.651C598.083 254.804 599.04 255.522 602.868 257.437C609.808 261.265 614.354 260.069 617.943 253.129L646.419 200.247L675.133 253.129C678.722 260.069 683.269 261.265 690.447 257.676C694.276 255.522 695.233 255.044 699.301 252.89C706.719 248.822 707.915 243.558 703.369 236.619L670.587 187.325L733.041 189.718C740.698 189.958 744.287 186.608 744.287 178.95C744.287 174.643 744.287 173.447 744.287 169.14C744.287 161.482 740.698 158.132 733.041 158.372L670.587 160.525L703.369 111.471C707.915 104.532 706.719 99.2677 699.301 95.1998C695.233 93.0463 694.276 92.5677 690.447 90.4141C683.269 86.8248 678.722 88.0212 675.133 94.9605L646.419 147.843L617.943 94.9605C614.354 88.0212 609.808 86.8248 602.868 90.6534C599.04 92.5677 598.083 93.2855 594.015 95.4391C587.075 99.2677 585.64 104.532 590.186 111.232L623.208 160.525L560.754 158.372C553.097 158.132 549.507 161.482 549.507 169.14C549.507 173.447 549.507 174.643 549.507 178.95Z" fill="#FF5320"/></g></g></svg>
+    <svg id="bracesR" viewBox="0 0 1728 500" aria-hidden="true"><g class="brR" data-i="0"><path d="M122.081 392.98C110.72 392.98 100.472 391.569 91.4123 388.747C82.5755 386.222 75.5208 381.247 70.0999 373.821C64.976 366.469 62.4512 355.776 62.4512 341.889V251.887C62.4512 247.06 61.7086 242.53 60.2977 238.298C59.1838 233.694 55.8421 229.609 50.4955 225.896C45.0745 222.183 36.0149 219.362 23.1681 217.357C18.3412 216.54 14.7025 214.535 12.1034 211.416C9.80139 208.297 8.6875 204.584 8.6875 200.351C8.6875 196.044 9.80139 192.331 12.1034 189.212C14.7025 186.093 18.3412 184.088 23.1681 183.272C36.0149 180.97 45.0745 178.148 50.4955 174.732C55.8421 171.019 59.1838 166.935 60.2977 162.405C61.7086 157.801 62.4512 153.271 62.4512 148.741V58.8131C62.4512 44.8523 64.976 34.2332 70.0999 26.8073C75.5208 19.4557 82.5755 14.4803 91.4123 11.8812C100.472 9.05936 110.72 7.64844 122.081 7.64844H127.205C131.215 7.64844 134.631 9.20788 137.453 12.3268C140.572 15.1486 142.131 18.5645 142.131 22.5745C142.131 26.5103 140.572 30.0747 137.453 33.1936C134.631 36.0155 131.215 37.5007 127.205 37.5007H120.819C112.873 37.5007 107.007 38.466 103.368 40.471C99.9521 42.476 97.7986 44.8523 96.9818 47.6742C96.0907 50.2733 95.6451 52.7981 95.6451 55.3971V150.003C95.6451 162.776 92.3777 173.321 85.8429 181.564C79.3081 189.509 69.8029 195.747 57.3273 200.351C69.8029 204.881 79.3081 211.267 85.8429 219.51C92.3777 227.456 95.6451 237.852 95.6451 250.625V345.231C95.6451 347.533 96.0907 350.132 96.9818 352.954C97.7986 355.776 99.9521 358.226 103.368 360.157C107.007 362.162 112.873 363.202 120.819 363.202H127.205C131.215 363.202 134.631 364.613 137.453 367.435C140.572 370.553 142.131 374.118 142.131 378.054C142.131 382.064 140.572 385.48 137.453 388.301C134.631 391.42 131.215 392.98 127.205 392.98H122.081Z" transform="translate(1645 110) scale(-0.808 0.808)" fill="none" stroke="#FF5320" stroke-opacity="0.75" stroke-width="2.97" stroke-linejoin="round"/></g><g class="brR" data-i="1"><path d="M122.081 392.98C110.72 392.98 100.472 391.569 91.4123 388.747C82.5755 386.222 75.5208 381.247 70.0999 373.821C64.976 366.469 62.4512 355.776 62.4512 341.889V251.887C62.4512 247.06 61.7086 242.53 60.2977 238.298C59.1838 233.694 55.8421 229.609 50.4955 225.896C45.0745 222.183 36.0149 219.362 23.1681 217.357C18.3412 216.54 14.7025 214.535 12.1034 211.416C9.80139 208.297 8.6875 204.584 8.6875 200.351C8.6875 196.044 9.80139 192.331 12.1034 189.212C14.7025 186.093 18.3412 184.088 23.1681 183.272C36.0149 180.97 45.0745 178.148 50.4955 174.732C55.8421 171.019 59.1838 166.935 60.2977 162.405C61.7086 157.801 62.4512 153.271 62.4512 148.741V58.8131C62.4512 44.8523 64.976 34.2332 70.0999 26.8073C75.5208 19.4557 82.5755 14.4803 91.4123 11.8812C100.472 9.05936 110.72 7.64844 122.081 7.64844H127.205C131.215 7.64844 134.631 9.20788 137.453 12.3268C140.572 15.1486 142.131 18.5645 142.131 22.5745C142.131 26.5103 140.572 30.0747 137.453 33.1936C134.631 36.0155 131.215 37.5007 127.205 37.5007H120.819C112.873 37.5007 107.007 38.466 103.368 40.471C99.9521 42.476 97.7986 44.8523 96.9818 47.6742C96.0907 50.2733 95.6451 52.7981 95.6451 55.3971V150.003C95.6451 162.776 92.3777 173.321 85.8429 181.564C79.3081 189.509 69.8029 195.747 57.3273 200.351C69.8029 204.881 79.3081 211.267 85.8429 219.51C92.3777 227.456 95.6451 237.852 95.6451 250.625V345.231C95.6451 347.533 96.0907 350.132 96.9818 352.954C97.7986 355.776 99.9521 358.226 103.368 360.157C107.007 362.162 112.873 363.202 120.819 363.202H127.205C131.215 363.202 134.631 364.613 137.453 367.435C140.572 370.553 142.131 374.118 142.131 378.054C142.131 382.064 140.572 385.48 137.453 388.301C134.631 391.42 131.215 392.98 127.205 392.98H122.081Z" transform="translate(1565 110) scale(-0.808 0.808)" fill="#FF5320" fill-opacity="0.4" stroke="#FF5320" stroke-opacity="0.27" stroke-width="2.97" stroke-linejoin="round"/></g><g class="brR" data-i="2"><path d="M122.081 392.98C110.72 392.98 100.472 391.569 91.4123 388.747C82.5755 386.222 75.5208 381.247 70.0999 373.821C64.976 366.469 62.4512 355.776 62.4512 341.889V251.887C62.4512 247.06 61.7086 242.53 60.2977 238.298C59.1838 233.694 55.8421 229.609 50.4955 225.896C45.0745 222.183 36.0149 219.362 23.1681 217.357C18.3412 216.54 14.7025 214.535 12.1034 211.416C9.80139 208.297 8.6875 204.584 8.6875 200.351C8.6875 196.044 9.80139 192.331 12.1034 189.212C14.7025 186.093 18.3412 184.088 23.1681 183.272C36.0149 180.97 45.0745 178.148 50.4955 174.732C55.8421 171.019 59.1838 166.935 60.2977 162.405C61.7086 157.801 62.4512 153.271 62.4512 148.741V58.8131C62.4512 44.8523 64.976 34.2332 70.0999 26.8073C75.5208 19.4557 82.5755 14.4803 91.4123 11.8812C100.472 9.05936 110.72 7.64844 122.081 7.64844H127.205C131.215 7.64844 134.631 9.20788 137.453 12.3268C140.572 15.1486 142.131 18.5645 142.131 22.5745C142.131 26.5103 140.572 30.0747 137.453 33.1936C134.631 36.0155 131.215 37.5007 127.205 37.5007H120.819C112.873 37.5007 107.007 38.466 103.368 40.471C99.9521 42.476 97.7986 44.8523 96.9818 47.6742C96.0907 50.2733 95.6451 52.7981 95.6451 55.3971V150.003C95.6451 162.776 92.3777 173.321 85.8429 181.564C79.3081 189.509 69.8029 195.747 57.3273 200.351C69.8029 204.881 79.3081 211.267 85.8429 219.51C92.3777 227.456 95.6451 237.852 95.6451 250.625V345.231C95.6451 347.533 96.0907 350.132 96.9818 352.954C97.7986 355.776 99.9521 358.226 103.368 360.157C107.007 362.162 112.873 363.202 120.819 363.202H127.205C131.215 363.202 134.631 364.613 137.453 367.435C140.572 370.553 142.131 374.118 142.131 378.054C142.131 382.064 140.572 385.48 137.453 388.301C134.631 391.42 131.215 392.98 127.205 392.98H122.081Z" transform="translate(1485 110) scale(-0.808 0.808)" fill="#FF5320" stroke="#FF5320" stroke-width="2.97" stroke-linejoin="round"/></g></svg>
+    <img class="deco" id="decoR" src="assets/f95-right-emblem.svg" alt="">
+    <div class="mSpacer" aria-hidden="true"></div><svg class="mRow" id="mRow1" viewBox="0 170 774 360" aria-hidden="true"></svg>
+    <p class="para">TartanHacks is the largest Hackathon in Pittsburgh! Organized by ScottyLabs, it is a 24-hour hackathon where participants from all over the country create innovative and fun projects.<br><br>Come on over to hack, learn from our workshops <br class="lb">and incredible speakers, and meet other hackers.</p><svg class="mRow" id="mRow2" viewBox="0 752 774 356" aria-hidden="true"></svg>
+  </div>
 
-      .tier--premier li {
-        width: 12.5rem;
-        height: 5.5rem;
-      }
-
-      .tier--title li {
-        width: min(32rem, 100%);
-        height: 8rem;
-      }
-
-      .tier a {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        height: 100%;
-        color: inherit;
-        line-height: 0;
-        text-decoration: none;
-      }
-
-      .tier img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <p class="kicker">ScottyLabs</p>
-      <h1>TartanHacks <span>2027</span></h1>
-      <p class="lede">Placeholder site. The 2027 archive will live here.</p>
-    </main>
-    <section class="sponsors" id="sponsors" aria-labelledby="sponsors-heading">
-      <h2 id="sponsors-heading">Sponsors</h2>
+  <nav class="chrome nav">
+    <a href="#top" id="replay" title="Replay intro"><svg class="mark" viewBox="0 0 534 384" fill="none" aria-label="TartanHacks"><rect x="126.924" y="148.655" width="112.216" height="35.7954" rx="17.8977" fill="#FAFAFA"/><path d="M115.905 377.911C126.053 381.099 151.246 383.171 163.931 383.171H169.64C174.08 383.171 177.885 381.418 181.057 377.911C184.545 374.723 186.29 370.898 186.29 366.435C186.29 361.971 184.545 357.987 181.057 354.48C177.885 351.292 174.08 349.698 169.64 349.698H162.504C153.625 349.698 133.347 348.104 129.224 345.872C125.419 343.641 123.04 340.931 122.089 337.743C121.137 334.555 120.662 331.686 120.662 329.136V222.978C120.662 208.632 117.015 196.996 109.72 188.07C102.426 178.825 91.8022 171.652 77.8482 166.552C91.8022 161.451 102.426 154.438 109.72 145.511C117.015 136.266 120.662 124.471 120.662 110.126L122.457 12.907C122.541 5.80331 116.814 0 109.72 0H98.091C91.1152 0 85.437 5.61948 85.3541 12.6053L83.5567 108.691C83.5567 113.792 82.7638 118.892 81.1781 123.993C79.9096 129.094 76.2625 133.716 70.237 137.86C64.2114 141.686 30.4451 144.874 16.1739 147.424C10.7826 148.381 6.65985 150.612 3.80563 154.119C1.26854 157.626 0 161.77 0 166.552C0 171.334 1.26854 175.478 3.80563 178.985C6.65985 182.491 10.7826 184.723 16.1739 185.679C30.4451 187.911 64.2114 191.099 70.237 195.243C76.2625 199.387 79.9096 204.01 81.1781 209.11C82.7638 213.892 83.5567 218.993 83.5567 224.413V325.31C83.5567 340.931 86.4109 352.886 92.1193 361.174C98.1449 369.463 106.073 375.042 115.905 377.911Z" fill="#FAFAFA"/><path d="M306.083 383.16C312.209 383.16 317.485 380.94 321.91 376.499C326.334 372.058 328.547 366.763 328.547 360.614L328.547 24.171C328.547 18.0221 326.334 12.7272 321.91 8.28632C317.485 3.84544 312.209 1.625 306.083 1.625L241.243 1.62501C236.138 1.62501 231.883 3.50385 228.479 7.26153C224.735 10.6776 222.863 14.9477 222.863 20.0717C222.863 25.1958 224.735 29.6367 228.479 33.3944C231.883 36.8105 236.138 38.5185 241.243 38.5185L288.213 38.5185L288.213 346.779H241.243C236.138 346.779 231.883 348.487 228.479 351.903C224.735 355.661 222.863 359.931 222.863 364.714C222.863 369.496 224.735 373.766 228.479 377.524C231.883 381.281 236.138 383.16 241.243 383.16H306.083Z" fill="#FAFAFA"/><path d="M450.464 383.16C444.338 383.16 439.062 380.94 434.637 376.499C430.212 372.058 428 366.763 428 360.614L428 24.171C428 18.0221 430.212 12.7272 434.637 8.28632C439.062 3.84544 444.338 1.625 450.464 1.625L515.304 1.62501C520.409 1.62501 524.664 3.50385 528.068 7.26153C531.812 10.6776 533.684 14.9477 533.684 20.0717C533.684 25.1958 531.812 29.6367 528.068 33.3944C524.664 36.8105 520.409 38.5185 515.304 38.5185L468.333 38.5185L468.333 346.779H515.304C520.409 346.779 524.664 348.487 528.068 351.903C531.812 355.661 533.684 359.931 533.684 364.714C533.684 369.496 531.812 373.766 528.068 377.524C524.664 381.281 520.409 383.16 515.304 383.16H450.464Z" fill="#FAFAFA"/><path d="M410.397 159.62L385.937 135.159C381.983 131.205 375.572 131.205 371.618 135.159L347.158 159.62C343.204 163.574 343.204 169.984 347.158 173.938L371.618 198.399C375.572 202.353 381.983 202.353 385.937 198.399L410.397 173.938C414.351 169.984 414.351 163.574 410.397 159.62Z" fill="#008FF7"/></svg></a>
+    </nav>
+  <div class="chrome credit" id="credit"><span>February 5–6,</span><a href="https://scottylabs.org/" target="_blank" rel="noopener"><span>Presented by ScottyLabs</span></a><button class="dog" id="dog" aria-label="?" title=""><svg width="16" height="13" viewBox="0 0 16 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.776274 12.8707H0C0 11.5663 0.240275 10.2984 0.711585 9.11254C0.896412 8.65646 1.10896 8.21862 1.35848 7.7899L1.46013 7.61659L1.66344 7.59834C2.06082 7.57098 2.68923 7.48888 3.40082 7.23348C4.43585 6.86861 5.27681 6.28482 5.90523 5.50036C6.39502 4.88921 6.73695 4.18684 6.92178 3.40238L6.09005 0.519935L6.87557 0L7.09736 0.16419C7.60564 0.538178 8.14163 0.893923 8.69612 1.19494C9.04729 1.39561 9.41694 1.57805 9.7866 1.74224C10.4982 1.71487 11.219 1.6419 11.9214 1.54156C12.7993 1.41386 13.6772 1.24055 14.5367 1.0125L14.8878 0.921288L15.008 1.26791C15.2205 1.90643 15.3129 2.56319 15.276 3.22907C15.2482 3.85846 15.1004 4.46961 14.8509 5.04428L14.1393 4.74326C14.3518 4.25069 14.472 3.72164 14.4997 3.18346C14.5274 2.7365 14.4812 2.28954 14.3703 1.8517C13.6033 2.04325 12.8178 2.19832 12.0322 2.30778C11.2745 2.41724 10.4982 2.48109 9.72191 2.51758H9.62949L9.54632 2.48109C9.13046 2.28954 8.7146 2.08886 8.30798 1.86082C7.88288 1.62366 7.45778 1.35913 7.05116 1.07636L7.73502 3.38414L7.71653 3.47535C7.50398 4.41488 7.1066 5.25408 6.5244 5.97469C5.80357 6.87773 4.84247 7.53449 3.66882 7.95409C2.98496 8.19125 2.37503 8.30071 1.93144 8.34632C1.74662 8.68382 1.58027 9.03957 1.43241 9.39531C0.998067 10.4899 0.776274 11.6575 0.776274 12.8707Z" fill="currentColor"/><path d="M2.84659 12.8704V12.7153C2.84659 12.3322 2.94824 12.0403 3.14231 11.8578C3.44728 11.5842 3.9001 11.6024 3.92783 11.6024H3.93707H9.5096H9.52809H9.55581C9.58354 11.6024 9.95319 11.5751 10.2212 11.8214C10.4522 12.0312 10.5724 12.3778 10.5724 12.8704H11.3486C11.3486 12.1497 11.1361 11.6024 10.7295 11.2376C10.2397 10.8089 9.63898 10.8271 9.49112 10.8362H3.98327C3.84465 10.8271 3.15155 10.818 2.62479 11.2832C2.25514 11.6116 2.07031 12.095 2.07031 12.7062V12.8612H2.84659V12.8704Z" fill="currentColor"/><path d="M12.0135 7.41585C12.531 9.1672 12.7713 11.0007 12.7435 12.8706H13.5198C13.5475 10.9277 13.2888 9.02126 12.762 7.19693C12.6511 6.82294 12.531 6.44895 12.3924 6.08408L14.0558 6.75909L14.3515 6.0476L12.0597 5.11719L11.459 5.81956L11.5422 6.02935C11.7177 6.48544 11.8748 6.95064 12.0135 7.41585Z" fill="currentColor"/></svg></button></div>
+  <div class="chrome cta" id="cta"><a class="btn" href="#">Register</a></div>
+  <div class="chrome syms" id="syms" role="radiogroup" aria-label="Pattern symbol">
+    <button data-s="bracket"><span>[</span><span>]</span></button><button data-s="paren"><span>(</span><span>)</span></button><button data-s="" aria-checked="true"><span>{</span><span>}</span></button><button data-s="star">*</button><button data-s="angle">&lt;</button>
+  </div>
+</header>
+</div>
+<section id="theme" aria-label="Theme">
+  <svg id="band" viewBox="0 0 2195 1219" preserveAspectRatio="none" aria-hidden="true"><defs id="bandDefs"></defs><g id="bandCells" transform="matrix(-1.14323 0 0 -1.12870 2195 1219)"></g></svg>
+  <h2 class="ttl">Kaleidoscope</h2>
+  <p class="tx">This year’s TartanHacks theme is Kaleidoscope. <br class="lb">A kaleidoscope takes a handful of individual pieces and transforms them into seemingly endless patterns. With every turn, the same elements come together in new and unexpected ways. TartanHacks operates on a similar principle, bringing together people with different backgrounds, skills, and perspectives to see what they can create in a single weekend.<br><br>The kaleidoscope represents the spirit of experimentation, collaboration, and possibility that defines a hackathon.</p>
+</section>
+<div id="tbaWrap">
+<section class="tba tbd" id="schedule" aria-label="Schedule" data-glyph="#p-ob" data-gw="134" data-emb="EA0" data-col="#FF5320"><svg class="tbdArt" viewBox="0 0 1728 566" aria-hidden="true"></svg><h2>Schedule</h2><p class="tbdTx">To be announced!</p></section>
+<section class="tba tbd" id="speakers" aria-label="Speakers" data-glyph="#p-lb" data-gw="112" data-emb="EB0" data-col="#008FF7"><svg class="tbdArt" viewBox="0 0 1728 566" aria-hidden="true"></svg><h2>Speakers</h2><p class="tbdTx">To be announced!</p></section>
+<section class="tba tbd" id="prizes" aria-label="Prizes" data-glyph="#p-ast" data-gw="195" data-emb="EC2" data-col="#FF1FBF"><svg class="tbdArt" viewBox="0 0 1728 566" aria-hidden="true"></svg><h2>Prizes</h2><p class="tbdTx">To be announced!</p></section>
+<section class="tba" id="sponsors" aria-label="Sponsors"><svg class="spEm" viewBox="0 0 1728 1364" aria-hidden="true"><g class="spE" data-emb="C0F" data-at="222 530 4.8 0" data-max="690"></g><g class="spE" data-emb="B3F" data-at="455 1170 7 45" data-max="745"></g><g class="spP" data-at="160 1068 0"></g><g class="spP" data-at="1001 1182 4"></g><g class="spP" data-at="1438 1182 8"></g></svg><div class="spcol"><h2>Sponsors</h2>
       <!-- sponsors:start -->
       <div class="tier tier--title">
         <h3>Title sponsor</h3>
@@ -276,6 +393,583 @@
         </ul>
       </div>
       <!-- sponsors:end -->
-    </section>
-  </body>
+</div></section><section id="field" aria-hidden="true"><svg id="fdBand" viewBox="0 0 2195 1219" preserveAspectRatio="none"><defs id="fdDefs"></defs><g id="fdCells" transform="matrix(-1.14323 0 0 -1.12870 2195 1219)"></g></svg></section><footer id="foot"><nav class="fnav" aria-label="Footer"><span class="made">with &lt;3,<br><a href="https://scottylabs.org" target="_blank" rel="noopener">Scottylabs</a></span></nav><svg id="footArt" viewBox="0 0 1728 590" aria-label="TartanHacks 2027"></svg></footer>
+</div>
+<div class="after" aria-hidden="true"></div>
+
+
+<script>
+/* ============ Kaleido: the brace frame turning behind fixed mirrors (from ~/work/kaleido-vector.html, Pattern = Brace frame) ============
+   Settings match the tool state the user chose: Folds 12, Speed 1.45, Depth 0.35. Source art is SVG. */
+const KAL = {folds:12, speed:2.0, tumble:0.35, LOOP:16, push:120, scale:1.3}; // scale: pattern 1.3x the tool's size (strokes thinned to match) // push: art units the pattern is moved outward near the centre, so it never reaches the lockup (no fade)
+// Same scale as the tool: the 2753x1483 frame is "contained" at min(92vw, 82vh*ratio); the mirrors carry on past its edges to fill the window.
+const ART=[2753,1483], FRAME=ART; // the tool's frame
+function artScale(vw,vh){return Math.min(0.92*vw,0.82*vh*FRAME[0]/FRAME[1])/FRAME[0];}   // css px per art unit
+// Same sampling as ~/work/kaleido-vector.html (mirror-tiled frame = the variation). The pattern's outer edge is made of WHOLE shapes:
+// an id map stores each shape's centre, and a shape is drawn only if that centre is within rf of the middle → flower edge, nothing sliced.
+function Kaleido(canvas, urls, place){
+  const gl=canvas.getContext('webgl',{premultipliedAlpha:false});
+  const k={t:0,rev:1e6,spin:0,rf:1e6,ready:false,draw(){},resize(){},use(){},load(){}};if(!gl)return k;
+  const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o;};
+  const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform sampler2D s,ids;uniform vec2 res,art,ctr,off;uniform vec4 clip;uniform float n,ang,zoom,push,rev,rf;
+    const vec4 BG=vec4(0.0745,0.0863,0.1098,1.0);
+    void main(){vec2 p=(gl_FragCoord.xy-ctr)/zoom;p.y=-p.y;float r0=length(p),r=r0-push*(1.0-smoothstep(380.0,1200.0,r0)),th=atan(p.y,p.x),w=3.14159265/n;
+      float k0=mod(th,2.0*w),m=k0;bool fl=k0>w;if(fl)m=2.0*w-k0;float base=th-k0;vec2 q=vec2(cos(m),sin(m))*r;
+      float c=cos(ang),sn=sin(ang);vec2 o=vec2(c*q.x-sn*q.y,sn*q.x+c*q.y)+off;
+      vec2 raw=(o+art*0.5)/art,kk=floor(raw),f=raw-kk,par=mod(kk,2.0),uv=mix(f,1.0-f,par);   // = the tool's mirrored repeat
+      vec4 id=texture2D(ids,uv);float rc=r;
+      bool cut=false;
+      if(id.b>0.5){vec2 cr=kk+mix(id.rg,1.0-id.rg,par);vec2 C=cr*art-art*0.5;rc=length(C-off);        // this shape's centre, back in pattern space
+        // whole-shape clip to a screen box: map the shape centre back to the screen and drop the whole shape if it falls outside
+        vec2 d=C-off;vec2 qc=vec2(c*d.x+sn*d.y,-sn*d.x+c*d.y);vec2 dq=qc-q;float a2=fl?base+2.0*w:base;if(fl)dq.y=-dq.y;
+        vec2 dp=vec2(cos(a2)*dq.x-sin(a2)*dq.y,sin(a2)*dq.x+cos(a2)*dq.y);vec2 pc=p+dp;vec2 fc=ctr+vec2(pc.x,-pc.y)*zoom;
+        cut=fc.x<clip.x||fc.y<clip.y||fc.x>clip.z||fc.y>clip.w;}
+      gl_FragColor=(r0>rev||rc>rf||cut)?BG:texture2D(s,uv);}`));
+  gl.linkProgram(pr);gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+  const U={};for(const u of['s','ids','res','art','ctr','n','ang','zoom','off','push','rev','rf','clip'])U[u]=gl.getUniformLocation(pr,u);
+  let zoom=1,ctr=[0,0];
+  k.resize=function(){const dpr=Math.min(2,devicePixelRatio||1),vw=canvas.clientWidth,ch=canvas.clientHeight,hh=hero.clientHeight;
+    // phones: the lockup is wide relative to the screen, so the whole pattern scales up (same look, bigger clear centre)
+    canvas.width=Math.round(vw*dpr);canvas.height=Math.round(ch*dpr);const sc=artScale(vw,hh)*KAL.scale*(vw<=700?1.8:1);zoom=sc*dpr;ctr=[canvas.width/2,canvas.height-hh/2*dpr];
+    // edge of the flower: wide enough to fill the hero's sides, and its bottom lands in the scroll area below
+    k.rf=Math.max(Math.hypot(vw/2,hh/2),hh/2+0.3*innerHeight)/sc+260; // edge sits past the hero's corners, so shapes never pop in/out on screen
+    k.clip=[-1e9,-1e9,1e9,1e9];if(place){const P=place(canvas.width,canvas.height,dpr);ctr=P.ctr;zoom=P.zoom;k.rf=P.rf;if(P.clip)k.clip=P.clip;}
+    gl.viewport(0,0,canvas.width,canvas.height);k.draw();};
+  const cache={};
+  const tex=(img,nearest,scale)=>{const c=document.createElement('canvas');c.width=Math.round(ART[0]*scale);c.height=Math.round(ART[1]*scale);
+    const x=c.getContext('2d');x.imageSmoothingEnabled=!nearest;x.drawImage(img,0,0,c.width,c.height);
+    const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
+    const F=nearest?gl.NEAREST:gl.LINEAR;
+    for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,F],[gl.TEXTURE_MAG_FILTER,F],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);return t;};
+  const img=src=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.src=src;});
+  k.load=function(key){if(!cache[key])cache[key]=Promise.all([img(urls(key).vis),img(urls(key).id)]).then(([v,d])=>({v:tex(v,false,2),d:tex(d,true,1)}));return cache[key];};
+  let cur=null;
+  k.use=function(key){k.want=key;k.load(key).then(T=>{if(k.want!==key)return;cur=T;if(!k.ready){k.ready=true;k.resize();}else k.draw();});};
+  k.draw=function(){if(!k.ready||!cur)return;const u=(k.t/KAL.LOOP)%1,ang=u*Math.PI*2+k.spin,a=Math.sin(Math.PI*u)*KAL.tumble*260;
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,cur.v);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,cur.d);
+    gl.uniform1i(U.s,0);gl.uniform1i(U.ids,1);gl.uniform2f(U.res,canvas.width,canvas.height);gl.uniform2f(U.art,ART[0],ART[1]);gl.uniform2f(U.ctr,ctr[0],ctr[1]);
+    gl.uniform1f(U.zoom,zoom);gl.uniform1f(U.push,KAL.push);gl.uniform1f(U.rev,k.rev);gl.uniform1f(U.rf,k.rf);gl.uniform4f(U.clip,...(k.clip||[-1e9,-1e9,1e9,1e9]));
+    gl.uniform1f(U.n,KAL.folds);gl.uniform1f(U.ang,ang);gl.uniform2f(U.off,a*Math.cos(2*ang),a*Math.sin(2*ang));gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};
+  return k;
+}
+const KV='?v=39';
+const symUrls=s=>({vis:`assets/kaleido-blue${s?'-'+s:''}.svg${KV}`,id:`assets/kaleido-id${s?'-'+s:''}.svg${KV}`});
+const kal=Kaleido(document.getElementById('kal'),symUrls);
+// easter egg: click the ScottyLabs dog → the kaleido turns into dogs; click again to go back
+const dogBtn=document.getElementById('dog');
+const DOG={t0:0,rings:[]};
+function buildDogs(){const g=document.getElementById('dogrings');g.innerHTML='';DOG.rings=[];
+  const vw=innerWidth,hh=hero.clientHeight,sc=artScale(vw,hh)*KAL.scale,NS='http://www.w3.org/2000/svg';
+  // rings of upright dogs: solid / faded / outline layers like the brace art, alternating spin
+  const R=[{r:720,n:12,s:190,f:'#008FF7',o:1},{r:1000,n:16,s:210,f:'#0079D2',o:.4},{r:1290,n:20,s:230,f:'#008FF7',o:1},{r:1580,n:24,s:250,f:'#0079D2',o:.4}];
+  R.forEach((q,i)=>{const ring=document.createElementNS(NS,'g');g.appendChild(ring);
+    for(let k=0;k<q.n;k++){const a=k/q.n*360,u=document.createElementNS(NS,'use');u.setAttribute('href','#dogp');
+      const s=q.s*sc/15.3;u.setAttribute('transform',`rotate(${a}) translate(0 ${-q.r*sc}) scale(${s}) translate(-7.64 -6.44)`);
+      u.setAttribute('fill',q.f);u.setAttribute('fill-opacity',q.o);ring.appendChild(u);}
+    DOG.rings.push({el:ring,dir:i%2?-1:1,sp:6+i*1.5});});
+  g.setAttribute('transform',`translate(${vw/2} ${hh/2})`);}
+function drawDogs(now){if(!document.body.classList.contains('dogmode'))return;const t=(now-DOG.t0)/1000,b=Math.min(1,t/0.6),e=1-Math.pow(1-b,4);
+  DOG.rings.forEach(r=>r.el.setAttribute('transform',`rotate(${r.dir*r.sp*t*KAL.speed}) scale(${0.55+0.45*e})`));}
+addEventListener('resize',()=>{if(document.body.classList.contains('dogmode'))buildDogs();});
+dogBtn.addEventListener('click',e=>{e.stopPropagation();const on=dogBtn.classList.toggle('on');
+  if(on){buildDogs();DOG.t0=performance.now();}document.body.classList.toggle('dogmode',on);});
+kal.use('');
+document.querySelectorAll('.syms button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();dogBtn.classList.remove('on');document.body.classList.remove('dogmode');
+  document.querySelectorAll('.syms button').forEach(x=>x.setAttribute('aria-checked',x===b));kal.use(b.dataset.s);}));
+// warm the other symbols after the intro so switching is instant
+setTimeout(()=>['bracket','paren','star','angle'].forEach(s=>kal.load(s)),9000);
+
+/* ============ Logo pieces, placed in storyboard stage space ============ */
+const NS='http://www.w3.org/2000/svg';
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;};
+const BLUE0='#0079D2', BLUE='#008FF7', WHITE='#FAFAFA';
+const GLYPHS=[ // Figma frames 1-4: the character between { and ], outlined, with the user's stroke thickening
+  {w:96,h:95,sw:12,d:'M40.7 88.6L41.9 57.1L15.2 74.0L8.3 61.9L36.4 47.3L8.3 32.7L15.2 20.6L41.9 37.6L40.7 6.0H54.5L53.3 37.6L80.0 20.6L86.9 32.7L58.8 47.3L86.9 61.9L80.0 74.0L53.3 57.1L54.5 88.6H40.7Z'},
+  {w:92,h:107,sw:16,d:'M82.2 36.7H71.5C70.9 33.6 69.8 30.9 68.2 28.6C66.7 26.3 64.8 24.3 62.5 22.8C60.3 21.2 57.9 20.0 55.2 19.2C52.5 18.4 49.7 18.0 46.8 18.0C41.5 18.0 36.7 19.3 32.3 22.0C28.0 24.7 24.6 28.6 22.1 33.9C19.6 39.1 18.3 45.5 18.3 53.1C18.3 60.8 19.6 67.2 22.1 72.4C24.6 77.7 28.0 81.6 32.3 84.3C36.7 87.0 41.5 88.3 46.8 88.3C49.7 88.3 52.5 87.9 55.2 87.1C57.9 86.3 60.3 85.2 62.5 83.6C64.8 82.0 66.7 80.0 68.2 77.7C69.8 75.4 70.9 72.7 71.5 69.6H82.2C81.4 74.1 79.9 78.1 77.8 81.7C75.7 85.2 73.0 88.3 69.9 90.7C66.7 93.2 63.2 95.1 59.3 96.4C55.4 97.7 51.2 98.3 46.8 98.3C39.3 98.3 32.6 96.5 26.8 92.8C21.0 89.1 16.4 83.9 13.0 77.2C9.7 70.4 8.0 62.4 8.0 53.1C8.0 43.9 9.7 35.9 13.0 29.1C16.4 22.4 21.0 17.2 26.8 13.5C32.6 9.8 39.3 8.0 46.8 8.0C51.2 8.0 55.4 8.6 59.3 9.9C63.2 11.2 66.7 13.1 69.9 15.6C73.0 18.1 75.7 21.1 77.8 24.6C79.9 28.1 81.4 32.1 82.2 36.7Z'},
+  {w:120,h:127,sw:4.5,d:'M63.5 124.3C53.5 124.3 44.8 122.9 37.2 120.2C29.6 117.5 23.2 113.5 18.0 108.3C12.8 103.0 8.9 96.6 6.2 89.0C3.6 81.4 2.3 72.7 2.3 62.9C2.3 53.4 3.6 44.9 6.3 37.4C9.0 29.9 12.9 23.6 18.1 18.4C23.3 13.1 29.6 9.1 36.9 6.4C44.4 3.6 52.7 2.3 62.1 2.3C71.2 2.3 79.2 3.8 86.0 6.7C92.9 9.7 98.6 13.7 103.2 18.7C107.8 23.7 111.3 29.4 113.6 35.7C115.9 42.0 117.1 48.4 117.1 55.1C117.1 59.8 116.8 64.6 116.4 69.4C115.9 74.2 115.0 78.6 113.5 82.7C112.1 86.7 109.8 89.9 106.8 92.4C103.8 94.9 99.7 96.1 94.5 96.1C92.3 96.1 89.8 95.7 87.1 95.0C84.3 94.3 81.9 93.1 79.8 91.5C77.7 89.8 76.5 87.6 76.1 84.8H75.5C74.7 86.7 73.5 88.5 71.9 90.2C70.3 91.8 68.2 93.2 65.6 94.2C63.1 95.2 60.0 95.6 56.3 95.5C52.1 95.3 48.3 94.4 45.1 92.7C41.9 90.9 39.3 88.6 37.1 85.6C34.9 82.6 33.3 79.1 32.2 75.2C31.2 71.2 30.6 66.9 30.6 62.3C30.6 57.9 31.3 53.9 32.6 50.3C33.9 46.7 35.7 43.5 38.0 40.8C40.3 38.1 43.0 35.9 46.1 34.3C49.3 32.6 52.6 31.6 56.3 31.2C59.5 30.9 62.4 31.0 65.1 31.6C67.8 32.2 69.9 33.1 71.7 34.3C73.4 35.5 74.5 36.8 74.9 38.2H75.5V32.8H85.8V76.7C85.8 79.4 86.6 81.8 88.1 83.9C89.6 85.9 91.8 87.0 94.7 87.0C98.0 87.0 100.6 85.8 102.3 83.6C104.1 81.3 105.3 77.8 105.9 73.1C106.6 68.3 107.0 62.3 107.0 54.9C107.0 50.6 106.4 46.3 105.2 42.1C104.0 37.8 102.2 33.9 99.8 30.2C97.5 26.5 94.5 23.2 90.8 20.4C87.2 17.6 83.0 15.4 78.1 13.8C73.2 12.2 67.7 11.4 61.5 11.4C53.9 11.4 47.1 12.6 41.1 14.9C35.1 17.3 30.0 20.7 25.8 25.2C21.6 29.7 18.4 35.1 16.2 41.5C14.0 47.9 12.9 55.1 12.9 63.3C12.9 71.5 14.0 78.8 16.2 85.3C18.4 91.7 21.6 97.1 25.9 101.5C30.2 105.9 35.5 109.2 41.9 111.5C48.2 113.8 55.6 114.9 63.8 114.9C67.4 114.9 70.9 114.6 74.4 113.9C77.8 113.2 80.9 112.5 83.6 111.7C86.2 110.9 88.1 110.3 89.3 109.9L92.0 118.8C90.0 119.7 87.4 120.5 84.1 121.3C80.9 122.2 77.5 122.9 73.8 123.4C70.2 124.0 66.8 124.3 63.5 124.3ZM57.8 85.6C62.2 85.6 65.7 84.7 68.4 83.0C71.0 81.2 73.0 78.6 74.2 75.1C75.5 71.5 76.1 67.1 76.1 61.7C76.1 56.3 75.4 52.0 74.0 49.0C72.7 45.9 70.7 43.8 68.0 42.6C65.4 41.3 62.1 40.7 58.2 40.7C54.5 40.7 51.4 41.7 48.7 43.6C46.1 45.6 44.2 48.1 42.8 51.3C41.4 54.5 40.7 58.0 40.7 61.7C40.7 65.8 41.3 69.8 42.4 73.4C43.5 77.0 45.3 80.0 47.8 82.2C50.3 84.5 53.6 85.6 57.8 85.6Z'},
+  {w:90,h:87,sw:20,d:'M73.4 76.9C72.7 76.9 71.9 76.8 71.2 76.5L15.1 51.3C11.7 49.8 10.0 47.4 10.0 44.0V42.9C10.0 39.5 11.7 37.1 15.1 35.6L71.2 10.4C71.9 10.1 72.7 10.0 73.4 10.0C75.0 10.0 76.3 10.6 77.3 11.7C78.5 12.7 79.0 14.0 79.0 15.6C79.0 18.1 77.8 19.8 75.2 21.0L24.6 43.5L75.2 66.0C77.8 67.1 79.0 68.9 79.0 71.3C79.0 72.9 78.5 74.2 77.3 75.4C76.3 76.4 75.0 76.9 73.4 76.9Z'}
+];
+const WORD=[ // "TARTAN / HACKS / 2027", outlined from the Figma lockup (local coords, origin 753.8,401.6)
+'M296.9 389.4C292.0 389.4 288.7 386.4 288.7 382.2C288.7 380.1 289.2 378.6 290.3 376.5L336.2 289.0V288.6H283.0C278.4 288.6 275.1 285.7 275.1 281.1C275.1 276.6 278.4 273.7 283.0 273.7H343.6C350.2 273.7 354.4 277.5 354.4 283.9C354.4 287.2 353.3 290.0 350.8 294.8L304.9 384.2C303.0 387.9 300.8 389.4 296.9 389.4Z',
+'M198.2 387.9C192.8 387.9 189.8 384.8 189.8 380.4C189.8 376.9 190.8 375.0 194.7 371.2L230.4 335.1C245.2 319.9 248.9 314.0 248.9 304.9C248.9 294.1 240.5 286.2 229.0 286.2C217.8 286.2 210.0 291.9 206.1 303.1C204.5 306.7 202.4 308.8 198.1 308.8C193.1 308.8 190.2 305.7 190.2 301.3C190.2 299.9 190.4 298.8 190.7 297.6C193.2 285.5 206.4 271.5 229.1 271.5C250.9 271.5 266.4 285.0 266.4 303.8C266.4 316.8 260.3 326.0 241.0 345.2L213.8 372.5V372.9H261.2C266.0 372.9 269.1 375.9 269.1 380.4C269.1 384.8 266.0 387.9 261.2 387.9H198.2Z',
+'M136.9 390.0C109.3 390.0 93.1 367.0 93.1 330.6C93.1 294.5 109.6 271.5 136.9 271.5C164.2 271.5 180.5 294.4 180.5 330.6C180.5 367.0 164.3 390.0 136.9 390.0ZM136.9 375.1C153.3 375.1 162.6 358.3 162.6 330.6C162.6 303.3 153.2 286.4 136.9 286.4C120.6 286.4 111.1 303.4 111.1 330.6C111.1 358.3 120.3 375.1 136.9 375.1Z',
+'M14.3 387.9C8.9 387.9 5.9 384.8 5.9 380.4C5.9 376.9 7.0 375.0 10.8 371.2L46.5 335.1C61.4 319.9 65.0 314.0 65.0 304.9C65.0 294.1 56.7 286.2 45.2 286.2C33.9 286.2 26.2 291.9 22.2 303.1C20.7 306.7 18.6 308.8 14.2 308.8C9.3 308.8 6.4 305.7 6.4 301.3C6.4 299.9 6.6 298.8 6.9 297.6C9.3 285.5 22.6 271.5 45.3 271.5C67.1 271.5 82.5 285.0 82.5 303.8C82.5 316.8 76.4 326.0 57.2 345.2L30.0 372.5V372.9H77.4C82.2 372.9 85.2 375.9 85.2 380.4C85.2 384.8 82.2 387.9 77.4 387.9H14.3Z',
+'M459.0 253.6C436.8 253.6 421.6 244.0 417.2 230.7C416.6 228.9 416.3 227.0 416.3 225.1C416.3 220.0 419.4 216.7 424.2 216.7C428.3 216.7 430.9 218.5 432.6 222.8C436.2 233.5 446.6 238.4 459.8 238.4C474.3 238.4 484.6 231.0 484.6 220.8C484.6 211.9 478.6 206.4 463.3 203.1L450.8 200.5C428.0 195.6 417.7 185.0 417.7 168.6C417.7 149.0 434.8 135.6 459.1 135.6C478.8 135.6 494.4 144.8 498.8 160.1C499.2 161.2 499.4 162.6 499.4 164.2C499.4 168.8 496.2 171.8 491.6 171.8C487.3 171.8 484.7 169.8 482.9 165.7C479.0 155.2 470.3 150.7 458.9 150.7C445.5 150.7 435.6 157.2 435.6 167.6C435.6 175.9 441.6 181.5 456.4 184.6L468.8 187.2C492.8 192.3 502.6 201.9 502.6 218.5C502.6 240.0 485.6 253.6 459.0 253.6Z',
+'M331.7 252.9C326.2 252.9 322.8 249.4 322.8 243.7V145.4C322.8 139.7 326.2 136.2 331.7 136.2C337.2 136.2 340.6 139.7 340.6 145.4V191.3H341.3L389.3 139.8C391.7 137.1 393.8 136.1 396.6 136.1C401.4 136.1 404.9 139.7 404.9 144.3C404.9 146.5 404.0 148.4 402.1 150.4L365.6 188.3L406.0 237.1C408.2 239.8 409.2 242.2 409.2 244.4C409.2 249.3 405.4 253.0 400.6 253.0C397.1 253.0 394.8 251.7 392.1 248.4L352.7 200.5L340.6 213.6V243.7C340.6 249.4 337.2 252.9 331.7 252.9Z',
+'M263.4 253.6C231.1 253.6 210.9 230.9 210.9 194.5C210.9 158.4 231.3 135.6 263.2 135.6C284.2 135.6 300.9 145.8 308.1 162.6C309.2 164.9 309.7 167.3 309.7 169.4C309.7 174.2 306.6 177.3 301.8 177.3C297.6 177.3 294.9 175.2 292.9 170.6C287.6 157.9 276.3 151.1 263.2 151.1C242.5 151.1 229.0 168.1 229.0 194.5C229.0 221.2 242.3 238.0 263.3 238.0C277.2 238.0 287.9 232.1 293.2 219.8C295.1 215.6 297.4 213.8 301.3 213.8C306.1 213.8 309.4 217.2 309.4 221.8C309.4 224.3 308.8 226.6 307.5 229.2C300.2 244.6 284.6 253.6 263.4 253.6Z',
+'M121.0 252.9C115.7 252.9 112.2 249.7 112.2 244.8C112.2 243.5 112.5 241.8 113.3 239.6L148.0 145.5C150.3 139.1 154.2 136.2 160.4 136.2C166.6 136.2 170.4 139.0 172.8 145.4L207.6 239.6C208.4 241.8 208.7 243.3 208.7 244.8C208.7 249.5 205.0 252.9 199.8 252.9C195.1 252.9 192.5 250.7 190.9 245.6L182.2 221.0H138.5L129.9 245.6C128.2 250.7 125.6 252.9 121.0 252.9ZM143.0 206.5H177.7L160.5 156.5H160.0L143.0 206.5Z',
+'M16.8 252.9C11.2 252.9 7.9 249.4 7.9 243.7V145.4C7.9 139.7 11.2 136.2 16.8 136.2C22.2 136.2 25.6 139.7 25.6 145.4V185.7H84.3V145.4C84.3 139.7 87.6 136.2 93.1 136.2C98.6 136.2 102.0 139.7 102.0 145.4V243.7C102.0 249.4 98.6 252.9 93.1 252.9C87.6 252.9 84.3 249.4 84.3 243.7V201.1H25.6V243.7C25.6 249.4 22.2 252.9 16.8 252.9Z',
+'M462.7 116.7C457.4 116.7 454.1 113.3 454.1 107.7V9.6C454.1 3.7 457.8 0 463.6 0C467.8 0 470.3 1.4 473.2 5.5L529.4 85.5H530.0V9.0C530.0 3.4 533.3 0 538.6 0C544.0 0 547.3 3.4 547.3 9.0V107.5C547.3 113.3 543.9 116.7 537.9 116.7C533.6 116.7 531.3 115.4 528.3 111.3L472.1 31.3H471.4V107.7C471.4 113.3 468.1 116.7 462.7 116.7Z',
+'M356.2 116.7C350.9 116.7 347.3 113.5 347.3 108.6C347.3 107.3 347.6 105.6 348.4 103.4L383.2 9.3C385.5 2.9 389.3 0 395.6 0C401.8 0 405.6 2.8 407.9 9.2L442.8 103.4C443.5 105.6 443.9 107.1 443.9 108.6C443.9 113.3 440.1 116.7 435.0 116.7C430.3 116.7 427.6 114.5 426.1 109.4L417.4 84.8H373.7L365.1 109.4C363.4 114.5 360.8 116.7 356.2 116.7ZM378.2 70.3H412.8L395.7 20.3H395.2L378.2 70.3Z',
+'M315.6 116.7C310.0 116.7 306.7 113.2 306.7 107.5V16.6H278.7C273.8 16.6 270.4 13.6 270.4 8.9C270.4 4.3 273.8 1.3 278.7 1.3H352.3C357.3 1.3 360.6 4.3 360.6 8.9C360.6 13.6 357.3 16.6 352.3 16.6H324.4V107.5C324.4 113.2 321.0 116.7 315.6 116.7Z',
+'M192.5 116.9C187.1 116.9 183.7 113.5 183.7 107.8V10.4C183.7 4.7 187.0 1.3 192.5 1.3H227.9C251.4 1.3 266.0 14.9 266.0 36.2C266.0 51.4 258.0 63.8 244.3 68.6L263.6 102.7C265.0 105.2 265.5 106.8 265.5 108.8C265.5 113.5 261.6 116.9 256.5 116.9C252.4 116.9 250.2 115.4 247.6 110.8L226.2 71.5H201.4V107.8C201.4 113.5 197.9 116.9 192.5 116.9ZM201.4 57.2H226.2C239.9 57.2 247.8 49.7 247.8 36.6C247.8 23.9 239.5 16.1 225.8 16.1H201.4V57.2Z',
+'M85.7 116.7C80.4 116.7 76.9 113.5 76.9 108.6C76.9 107.3 77.2 105.6 78.0 103.4L112.7 9.3C115.0 2.9 118.9 0 125.2 0C131.3 0 135.1 2.8 137.5 9.2L172.3 103.4C173.1 105.6 173.4 107.1 173.4 108.6C173.4 113.3 169.7 116.7 164.6 116.7C159.8 116.7 157.2 114.5 155.6 109.4L146.9 84.8H103.2L94.6 109.4C92.9 114.5 90.3 116.7 85.7 116.7ZM107.7 70.3H142.4L125.2 20.3H124.8L107.7 70.3Z',
+'M45.1 116.7C39.6 116.7 36.2 113.2 36.2 107.5V16.6H8.2C3.3 16.6 0 13.6 0 8.9C0 4.3 3.3 1.3 8.2 1.3H81.9C86.8 1.3 90.1 4.3 90.1 8.9C90.1 13.6 86.8 16.6 81.9 16.6H54.0V107.5C54.0 113.2 50.6 116.7 45.1 116.7Z'
+].reverse(); // Figma order is last-glyph-first; reversed = reading order T A R T A N H A C K S 2 0 2 7
+const SLASH='M71.1 61.5L61.5 71.1L0 9.5L9.5 0L71.1 61.5Z'; // the slashed zero, origin 846.9,699.7
+
+// final layout of the opened lockup (storyboard frame 7) and where it starts (frame 6)
+const P={brace:[740,390], dash:[877,552.4], rb:[971,390], lb:[1124,390]};
+const OPEN={dx:-357, dy:1, lbx:1333.6-1124, lby:1, lbs:1}; // [ same size as ] and level with it (was 381.5/402, +14)
+
+function buildLockup(root, final){
+  const g={};
+  g.left=el('g',{},root);
+  g.brace=el('use',{href:'#p-brace',x:P.brace[0],y:P.brace[1],fill:final?BLUE:WHITE},g.left);
+  g.dash=el('use',{href:'#p-dash',x:P.dash[0],y:P.dash[1],fill:final?BLUE:BLUE0},g.left);
+  g.rb=el('use',{href:'#p-rb',x:P.rb[0],y:P.rb[1],fill:final?BLUE:WHITE},g.left);
+  g.lb=el('use',{href:'#p-lb',fill:final?BLUE:WHITE},root);
+  g.word=el('g',{transform:'translate(753.8 401.6)',fill:WHITE},root);
+  g.letters=WORD.map(d=>el('path',{d},g.word));
+  // slashed zero: centred on the 0's counter (136.85, 330.7), same weight as the original slash (13.6),
+  // ends buried mid-ring so it joins the 0 cleanly instead of poking out off-centre
+  { const cx=136.85,cy=330.7,e=28.5;
+    g.slash=el('line',{x1:cx-e,y1:cy-e,x2:cx+e,y2:cy+e,stroke:WHITE,'stroke-width':13.6,'stroke-linecap':'round'},g.word); }
+  if(final){g.left.setAttribute('transform',`translate(${OPEN.dx} ${OPEN.dy})`);setLB(g,1);}
+  return g;
+}
+const LB0=P.rb[0], LB1=P.lb[0]+OPEN.lbx; // [ starts tucked behind ], ends at its lockup spot
+function setLB(g,p){const x=LB0+(LB1-LB0)*p,y=P.lb[1]+OPEN.lby*p,s=1+(OPEN.lbs-1)*p;g.lb.setAttribute('transform',`translate(${x} ${y}) scale(${s})`);}
+
+/* ============ Splash timeline (storyboard frames 1 to 9) ============ */
+const svg=document.getElementById('logo'),cam=document.getElementById('cam'),hero=document.getElementById('hero'),kalEl=document.getElementById('kal');
+const L=buildLockup(cam,false);
+const glyphG=el('g',{},cam);
+const diaClip=el('clipPath',{id:'diaclip',clipPathUnits:'userSpaceOnUse'},el('defs',{},cam));const diaClipRect=el('rect',{x:0,y:400,width:0,height:400},diaClip);
+const DIA=el('rect',{x:-26,y:-26,width:52,height:52,rx:8,fill:BLUE,transform:'scale(0)'},cam); // compact-mark diamond: revealed by the [ as it opens
+const glyphs=GLYPHS.map(G=>{const gg=el('g',{opacity:0},glyphG);
+  el('path',{d:G.d,fill:BLUE0,stroke:BLUE0,'stroke-width':G.sw,'stroke-linejoin':'round'},gg);return Object.assign(gg,{G});});
+const CX=941.5, CY=571.4; // slot between { and ]
+// quick-flash shapes between * and <: the user's C and @ plus the brand-book primitives (dot, 2x2 dots, square, plus, diamond, X, quarter, ring, bars, colon, caret, hash)
+const shape=(build)=>{const g=el('g',{opacity:0,fill:BLUE0,stroke:BLUE0,'stroke-linejoin':'round','stroke-linecap':'round'},glyphG);build(g);g.flat=true;return g;};
+const R=(g,x,y,w,hh,rx,rot)=>el('rect',{x:CX+x-w/2,y:CY+y-hh/2,width:w,height:hh,rx,transform:rot?`rotate(${rot} ${CX} ${CY})`:'' ,stroke:'none'},g);
+const D=(g,x,y,r)=>el('circle',{cx:CX+x,cy:CY+y,r,stroke:'none'},g);
+const SH={
+  dot:  shape(g=>D(g,0,0,26)),
+  dots: shape(g=>{for(const x of[-24,24])for(const y of[-24,24])D(g,x,y,17);}),
+  colon:shape(g=>{D(g,0,-30,17);D(g,0,30,17);}),
+  square:shape(g=>R(g,0,0,78,78,14)),
+  plus: shape(g=>{R(g,0,0,92,28,14);R(g,0,0,28,92,14);}),
+  x:    shape(g=>{R(g,0,0,100,28,14,45);R(g,0,0,100,28,14,-45);}),
+  diamond:shape(g=>R(g,0,0,70,70,12,45)),
+  ring: shape(g=>el('circle',{cx:CX,cy:CY,r:36,fill:'none','stroke-width':22},g)),
+  bars: shape(g=>{R(g,0,-20,90,26,13);R(g,0,20,90,26,13);}),
+  caret:shape(g=>el('path',{d:`M${CX-38} ${CY+20}L${CX} ${CY-24}L${CX+38} ${CY+20}`,fill:'none','stroke-width':24},g)),
+  hash: shape(g=>{R(g,0,-18,96,20,10);R(g,0,18,96,20,10);R(g,-18,0,20,96,10,12);R(g,18,0,20,96,10,12);}),
+  quarter:shape(g=>el('path',{d:`M${CX-40} ${CY+40}V${CY-40}A80 80 0 0 1 ${CX+40} ${CY+40}Z`,stroke:'none'},g)),
+};
+const flashG=[glyphs[1],glyphs[2],...Object.values(SH)];
+const NAMES=['C','@',...Object.keys(SH)];
+const pick=n=>NAMES.indexOf(n);
+// a few passes; each shape is on long enough (~80ms) to actually read
+const FLASH_SEQ=['C','dot','@','plus','colon','ring','C','x','@','hash'].map(pick); // 10 flashes (was 18)
+// wordmark is revealed from behind the [ as it slides out: clip to the gap between ] and [
+const clipId='wordclip';
+const cp=el('clipPath',{id:clipId,clipPathUnits:'userSpaceOnUse'},el('defs',{},cam));
+const clipRect=el('rect',{x:0,y:370,width:0,height:460},cp);
+const wordWrap=el('g',{'clip-path':`url(#${clipId})`});
+cam.insertBefore(wordWrap,L.word);wordWrap.appendChild(L.word);
+// ---- easter egg: hover the {-] face → double blink, brow lift, a random expression, back to calm
+const hit=el('rect',{x:730,y:380,width:363,height:422,fill:'transparent'},L.left);
+const EXPR=[glyphs[0],glyphs[3],glyphs[2],SH.x,SH.colon,SH.caret,SH.ring,SH.dots,SH.hash];
+const egg={start:-1,face:null,last:null};
+hit.addEventListener('mouseenter',()=>{if(!hero.classList.contains('ready'))return;const n=performance.now();if(egg.start>0&&n-egg.start<1100)return;
+  let f;do{f=EXPR[Math.floor(Math.random()*EXPR.length)];}while(f===egg.last);egg.last=f;egg.face=f;egg.start=n;egg.flick=[0,1,2,3].map(()=>flashG[Math.floor(Math.random()*flashG.length)]);});
+hit.addEventListener('click',e=>{e.stopPropagation();egg.start=-1;hit.dispatchEvent(new Event('mouseenter'));});
+const lbCp=el('clipPath',{id:'lbclip',clipPathUnits:'userSpaceOnUse'},cam.querySelector('defs'));
+const lbClipRect=el('rect',{x:0,y:370,width:4000,height:460},lbCp);
+const lbWrap=el('g',{'clip-path':'url(#lbclip)'});cam.insertBefore(lbWrap,glyphG);lbWrap.appendChild(L.lb); // [ sits on top of the words it is uncovering
+
+const clamp=v=>Math.max(0,Math.min(1,v));
+const ease={inOut:p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2, out:p=>1-Math.pow(1-p,3), expo:p=>p===0?0:p===1?1:p<.5?Math.pow(2,20*p-10)/2:(2-Math.pow(2,-20*p+10))/2, back:p=>{const c=1.7;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2);}};
+const seg=(t,a,d)=>clamp((t-a)/d);
+const mix=(a,b,p)=>a+(b-a)*p;
+// CSS-style cubic-bezier easing
+const bez=(x1,y1,x2,y2)=>{const B=(a,b,t)=>3*a*t*(1-t)*(1-t)+3*b*t*t*(1-t)+t*t*t;return x=>{if(x<=0)return 0;if(x>=1)return 1;let lo=0,hi=1,t=x;for(let i=0;i<30;i++){t=(lo+hi)/2;if(B(x1,x2,t)<x)lo=t;else hi=t;}return B(y1,y2,t);};};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mixC=(a,b,p)=>{const A=hex(a),B=hex(b);return `rgb(${A.map((v,i)=>Math.round(mix(v,B[i],p))).join(',')})`;};
+
+// timings in ms
+const T={in:0, star:0, flash:550, fstep:60, lt:0, blink:0, dash:0, lb:0, open:0, openDur:720, zoom:0, zoomDur:1050, end:0};
+T.lt=T.flash+FLASH_SEQ.length*T.fstep; T.lb=T.lt+320; T.open=T.lb; T.zoom=T.open+T.openDur+220; T.kal=T.zoom+Math.round(T.zoomDur*0.72); /* lands */ T.blink=T.zoom+Math.round(T.zoomDur*0.3); T.dash=T.blink+60; T.end=T.kal+1800; // < rides into the lockup, blinks to - as the kaleido bursts
+const END=T.end;
+
+let k0=1,k1=1;
+function layout(){
+  const vw=hero.clientWidth,vh=hero.clientHeight;
+  svg.setAttribute('viewBox',`0 0 ${vw} ${vh}`);
+  k0=Math.min(vw/1822,vh/1182);                         // splash: storyboard frame fitted to the screen
+  const s=artScale(vw,vh);                                // same scale as the kaleido
+  k1=677*s/1056;                                          // 1.3: lockup is 677 kaleido units wide
+  k1=Math.max(k1,Math.min(vw*0.62,420)/1056);             // keep it legible on narrow screens
+  // symbols above and credit below sit the same distance from the mark (centre to centre), so the mark is in the middle
+  const gap=Math.max(28,40*k1/0.43), c=201*k1+gap*0.75+11;
+  const credTop=vh/2+c-6.5, ctaTop=credTop+52;
+  document.getElementById('credit').style.top=credTop+'px';document.getElementById('cta').style.top=ctaTop+'px';
+  document.getElementById('syms').style.top=(vh/2-c-11)+'px';
+}
+layout();addEventListener('resize',()=>{layout();kal.resize();render(clock);});
+
+function render(t){
+  const vw=hero.clientWidth,vh=hero.clientHeight;
+  // frames 1-5: { ] appear with the star; star holds, a fast flicker of glyphs, < holds, blinks into the dash
+  const a0=ease.out(seg(t,T.in,260));
+  L.left.style.opacity=a0;
+  const showOnly=node=>{glyphs.forEach(g=>g.setAttribute('opacity',g===node?1:0));flashG.forEach(g=>{if(g.flat)g.setAttribute('opacity',g===node?1:0);});};
+  const place=(g,s)=>{if(g.flat)g.setAttribute('transform',`translate(${CX} ${CY}) scale(${s}) translate(${-CX} ${-CY})`);else g.setAttribute('transform',`translate(${CX} ${CY}) scale(${s}) translate(${-g.G.w/2} ${-g.G.h/2})`);};
+  let cur=null,s=1;
+  if(t<T.flash){cur=glyphs[0];s=mix(.85,1,ease.back(seg(t,T.in,260)));}
+  else if(t<T.lt){const i=Math.floor((t-T.flash)/T.fstep);cur=flashG[FLASH_SEQ[i]];s=mix(.78,1,ease.back(seg(t,T.flash+i*T.fstep,60)));}
+  else if(t<T.blink){cur=glyphs[3];s=mix(.85,1,ease.back(seg(t,T.lt,180)));}
+  // blink: < off for a beat, then the dash
+  if(cur)place(cur,s);showOnly(cur);
+  const dp=ease.back(seg(t,T.dash,140));
+  L.dash.setAttribute('opacity',t>=T.dash?1:0);
+  L.dash.setAttribute('transform',`translate(${CX} ${CY}) scale(${t>=T.dash?mix(.5,1,dp):1}) translate(${-CX} ${-CY})`);
+  // frame 6: the closing [ snaps in beside ]
+  L.lb.style.opacity=t>=T.lt?1:0;
+  // frame 7: the lockup expands; the words are uncovered by the [ as it slides away
+  const op=ease.inOut(seg(t,T.open,T.openDur));
+  L.left.setAttribute('transform',`translate(${OPEN.dx*op} ${OPEN.dy*op})`);
+  setLB(L,op);
+  const wx=753.8+OPEN.dx*(op-1);                    // words ride with {-]
+  L.word.setAttribute('transform',`translate(${wx} 401.6)`);
+  const leftEdge=P.rb[0]+112+OPEN.dx*op+2;            // just right of ]
+  const lbx=LB0+(LB1-LB0)*op+8;                       // just under the [
+  clipRect.setAttribute('x',leftEdge);clipRect.setAttribute('width',Math.max(0,lbx-leftEdge));
+  lbClipRect.setAttribute('x',leftEdge);              // [ only exists to the right of ], so it slides out from behind it
+  // easter egg (only after the intro): blink, blink, brow up + expression, then the dash returns
+  L.brace.removeAttribute('transform');
+  const eggOn=egg.start>0&&t>=END;
+  glyphG.setAttribute('transform',`translate(${OPEN.dx*op} ${OPEN.dy*op})`);glyphG.classList.toggle('eggon',eggOn); // follow {-] to its final spot
+  if(eggOn){const e=performance.now()-egg.start;
+    // same language as the intro: a quick flicker through a few shapes (no squashing), then it lands on one
+    if(e<300){L.dash.setAttribute('opacity',0);const f=egg.flick[Math.min(3,Math.floor(e/75))];place(f,mix(.78,1,ease.back(seg(e%75,0,50))));showOnly(f);}
+    else if(e<1000){L.dash.setAttribute('opacity',0);place(egg.face,mix(.6,1.08,ease.back(seg(e,300,160))));showOnly(egg.face);
+      const brow=Math.sin(Math.PI*clamp((e-300)/700));L.brace.setAttribute('transform',`translate(0 ${-16*brow})`);}
+    else if(e<1160){L.dash.setAttribute('transform',`translate(${CX} ${CY}) scale(${mix(.5,1,ease.back(seg(e,1000,160)))}) translate(${-CX} ${-CY})`);}
+    else egg.start=-1;}
+  // frames 8 to 9: pull back into the kaleido, brackets go blue
+  const z=ease.expo(seg(t,T.zoom,T.zoomDur));
+  const k=mix(k0,k1,z);
+  cam.setAttribute('transform',`translate(${vw/2} ${vh/2}) scale(${k}) translate(-911 -592)`);
+  // kaleido opens out from behind the lockup: a crisp ring that expands to the corners while the pattern turns into place
+  const kz=seg(t,T.kal,1800), ki=kz<.5?4*kz*kz*kz:1-Math.pow(-2*kz+2,3)/2; // cubic in-out over 1.8 s: the easing in the reel recording // cubic in-out: eases in from the mark, glides out (no burst) // quint out: quick burst, long smooth glide to the edges // fast out: it shoots from the mark and brakes at the edges
+  const maxR=kal.rf+KAL.push+450;
+  kal.rev=t>=T.kal?mix(470,maxR,ki):-1;               // starts at the pattern's inner edge so frame 1 already shows it
+  kalEl.style.opacity=t>=T.kal?String(1-ease.inOut(seg(scrollP(),0.02,0.3))):0;   // pattern fades out as you scroll into the markkal.spin=mix(-0.35,0,ki); // twist happens inside the shader (no CSS transform on a full-screen canvas = no jank)
+  const c=1; // no colour change: the lockup is its final colour from the first frame // one even sweep, fully blue exactly as it lands (~0.75) // white→blue as it falls in: holds white, then a hard expo swing into blue right as it lands
+  for(const n of [L.brace,L.rb,L.lb])n.setAttribute('fill',mixC(WHITE,BLUE,c));
+  L.dash.setAttribute('fill',mixC(BLUE0,BLUE,c));
+  if(!eggOn){const lc=mixC(BLUE0,BLUE,c);for(const n of glyphs[3].children){n.setAttribute('fill',lc);n.setAttribute('stroke',lc);}}
+  // ---- scroll: TARTAN HACKS 2027 closes into the compact mark {-]◆[ (storyboard posts 5 → 2 → 3) ----
+  const sp=scrollP(), cl=t>=END?ease.inOut(seg(sp,0.06,0.3)):0, dz=t>=END?seg(sp,0.42,0.1):0, wb=t>=END?seg(sp,0.5,0.12):0, dpop=t>=END?ease.back(seg(sp,0.56,0.14)):0;
+  for(const el2 of chromeFade)el2.style.opacity=t>=END?String(1-seg(sp,0,0.12)):'';   // credit / CTA / switcher step aside first
+  if(cl>0||dz>0){
+    const GAP=108,leftDx=mix(OPEN.dx,-110,cl);   // brand-book mark: ]–[ gap ≈ one bracket width; recentred                          // the mark recentres as it closes
+    L.left.setAttribute('transform',`translate(${leftDx} ${OPEN.dy})`);glyphG.setAttribute('transform',`translate(${leftDx} ${OPEN.dy})`);
+    const rbR=P.rb[0]+leftDx+112, H=0.86;                            // [ sweeps over the words and stops at its gap; at H the diamond takes over
+    const lbx=mix(LB1+(leftDx-OPEN.dx),rbR+GAP,cl);
+    L.lb.setAttribute('transform',`translate(${lbx} ${P.lb[1]+OPEN.lby})`);
+    L.word.setAttribute('transform',`translate(${753.8+leftDx-OPEN.dx} 401.6)`);   // words stay put with ]
+    const le=rbR+2;clipRect.setAttribute('x',le);clipRect.setAttribute('width',Math.max(0,lbx+8-le));L.word.style.opacity=String(1-ease.inOut(seg(cl,0.7,0.3)));   // the [ covers them as it passes; what's left fades out as it lands
+    lbClipRect.setAttribute('x',le);
+    const op2=dz;                                                       // diamond only after the [ has landed (separate bit of scroll)
+    const col=mixC(BLUE,WHITE,ease.out(clamp((cl-0.85)/0.15)));         // brackets + dash go white as it lands
+    for(const n of [L.brace,L.rb,L.lb,L.dash])n.setAttribute('fill',col);
+    for(const n of glyphs[3].children){n.setAttribute('fill',col);n.setAttribute('stroke',col);}
+    const dx=rbR+GAP/2,dy=566;   // its final spot, centred in the gap   // on the dash's line, centred in the gap (brand-book mark)
+    DIA.setAttribute('transform',`translate(${dx} ${dy}) rotate(45) scale(${Math.max(0,ease.back(op2))})`);   // diamond zooms in once the [ has arrived
+  }else{DIA.setAttribute('transform','scale(0)');L.word.style.opacity='';}
+  const para=document.querySelector('#about .para');
+  // ---- phase 3 (Frame 95): the mark moves up to the top, orange decorations slide in from the sides, the about text rises in ----
+  const m3=t>=END?ease.inOut(seg(sp,0.56,0.1)):0;
+  topnav.classList.toggle('on',t>=END&&para.getBoundingClientRect().bottom<0);
+  topnav.classList.toggle('shown',hero.classList.contains('ready'));   // small top-left mark once the about text has scrolled away
+  if(m3>0){const vw=hero.clientWidth,S=vw/1728,mob=vw<=700,sp0=document.querySelector('#about .mSpacer'),hr=hero.getBoundingClientRect(),srr=sp0.getBoundingClientRect();
+    const kt=mob?(84/774*vw)/402:84*S/402,k=mix(k1,kt,m3);
+    const cx=mix(vw/2,vw/2,m3),cy=mix(hero.clientHeight/2,mob?srr.top-hr.top+srr.height/2:119*S+aboutY(),m3);
+    cam.setAttribute('transform',`translate(${cx} ${cy}) scale(${k}) translate(-911.5 -591)`);}
+  const d3=t>=END?seg(sp,0.6,0.14):0;
+  const decoL=document.getElementById('decoL'),decoR=document.getElementById('decoR'),bracesR=document.getElementById('bracesR');
+  for(const el3 of [decoL,decoR,bracesR])el3.style.visibility=d3>0?'visible':'hidden';
+  decoL.querySelectorAll('.lp').forEach(g=>{const k=+g.dataset.k,e=ease.out(clamp(d3*1.6-(2-k)*0.2));g.setAttribute('transform',`translate(${-(1-e)*(520+120*Math.max(0,k))} 0)`);});   // same eased stagger as the braces, mirrored
+  decoR.style.transform=`translateX(${(1-ease.out(clamp(d3*1.3-0.15)))*260}%)`;
+  document.querySelectorAll('#bracesR .brR').forEach(g=>{const i=+g.dataset.i,e=ease.out(clamp(d3*1.5-(2-i)*0.2));g.setAttribute('transform',`translate(${(1-e)*(520+120*i)} 0)`);});
+  const pe=t>=END?ease.out(seg(sp,0.66,0.1)):0;
+  para.style.opacity=pe;para.style.transform=`translateY(${(1-pe)*24}px)`;
+  if(innerWidth<=700){document.querySelectorAll('#about .mRow').forEach(r=>r.style.visibility=d3>0?'visible':'hidden');
+    document.querySelectorAll('#about .mp').forEach(g=>{const k=+g.dataset.k,sd=+g.dataset.side,e=ease.out(clamp(d3*1.6-(2-k)*0.2));g.setAttribute('transform',`translate(${sd*(1-e)*(800+120*Math.max(0,k))} 0)`);});}
+  if(t>=T.kal+300&&!hero.classList.contains('ready')){hero.classList.add('ready');document.body.classList.remove('locked');}
+}
+const stageEl=document.getElementById('stage'),topnav=document.getElementById('topnav');
+topnav.querySelector('.tmark').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'});});
+document.querySelectorAll('[data-go=about]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();const range=stageEl.offsetHeight-hero.offsetHeight;scrollTo({top:range*0.8,behavior:'instant'});}));
+function aboutY(){const S=hero.clientWidth/1728;return Math.max(0,(hero.clientHeight-399*S)/2-77*S);}   // offset that centres the about group (frame y 77..476)
+function syncAboutY(){document.documentElement.style.setProperty('--aboutY',aboutY()+'px');}
+syncAboutY();addEventListener('resize',syncAboutY);
+function scrollP(){const range=stageEl.offsetHeight-hero.offsetHeight;return range>0?clamp(scrollY/range):0;}
+const chromeFade=[document.getElementById('credit'),document.getElementById('cta'),document.getElementById('syms')];
+
+let clock=0,lastNow=performance.now(),kt=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce)clock=END;
+function loop(now){
+  const dt=Math.min(50,now-lastNow);lastNow=now;
+  if(clock<END)clock=Math.min(END,clock+dt);
+  render(clock);
+  // kaleido runs from the moment it is revealed (t=0 is the still)
+  if(clock>T.kal){kal.t+=dt/1000*KAL.speed;}
+  kal.draw();drawDogs(now);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+const skip=()=>{if(clock<END){clock=END;}};
+hero.addEventListener('click',e=>{if(!hero.classList.contains('ready'))skip();});
+addEventListener('keydown',skip);
+addEventListener('wheel',e=>{if(!hero.classList.contains('ready'))skip();},{passive:true});
+document.getElementById('replay').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0});hero.classList.remove('ready');document.body.classList.add('locked');clock=0;kal.t=0;});
+
+/* ============ Theme band: emblem pulse (~/work/emblem-pulse) with the Kaleidoscope post's rules:
+   big = full emblem, small = two-colour version, dot where there is no room; emblems keep clear of the theme text ============ */
+(function(){
+  const NS='http://www.w3.org/2000/svg',bandSvg=document.getElementById('band'),cellsG=document.getElementById('bandCells'),defsEl=document.getElementById('bandDefs');
+  const KX=2195/1920,KY=1219/1080,PALS=[{},{o:'#008FF7',b:'#FF5320',bd:'#FF5320',p:'#FF1FBF',k:'#5B00FF'},{o:'#FF1FBF',b:'#5B00FF',bd:'#5B00FF',p:'#008FF7',k:'#FF5320'},{o:'#5B00FF',b:'#FF1FBF',bd:'#FF1FBF',p:'#FF5320',k:'#008FF7',l:'#FF5320'}]
+    .map(o=>({o:'#FF5320',b:'#008FF7',bd:'#0079D2',p:'#5B00FF',k:'#FF1FBF',l:'#B9B0D7',w:'#F5F5F5',...o}));
+  const SIMPLE={A:['o','b'],B:['p','b'],C:['o','p'],D:['bd','p']},SEQ=[0,0,0,1,2,2,2,2,2,1,0,0],DOTR=[13,9,16,11],P=12,LAG=2,CX0=1000,CY0=540,MARGIN=34,EH=75*KX;
+  const cells=[];
+  for(let c=-1;c<=9;c++){const odd=((c%2)+2)%2===1,x0=5+230*c;
+    for(let j=-2;j<=6;j++){const y0=(odd?-225:-340)+230*j,type=odd?(j%2===0?'D':'C'):(j%2===0?'B':'A'),cx=x0+75,cy=y0+75;
+      if(cx<-120||cx>2040||cy<-120||cy>1200)continue;
+      const g=document.createElementNS(NS,'g');cellsG.appendChild(g);
+      cells.push({g,cx,cy,base:'ABCD'.indexOf(type),gx:(cx-CX0)/230,gy:(cy-CY0)/230,bx:2195-KX*cx,by:1219-KY*cy,cap:1,last:''});}}
+  const ring=c=>Math.round(Math.abs(c.gx)+Math.abs(c.gy)*2);
+  // text boxes (title + each line of the theme text) in band units, from the live layout
+  function measure(){const br=bandSvg.getBoundingClientRect();if(!br.width)return;const sx=2195/br.width,sy=1219/br.height,boxes=[];
+    const add=r=>boxes.push([(r.left-br.left)*sx,(r.top-br.top)*sy,(r.right-br.left)*sx,(r.bottom-br.top)*sy]);
+    for(const el of document.querySelectorAll('#theme .ttl,#theme .tx')){const rg=document.createRange();rg.selectNodeContents(el);for(const r of rg.getClientRects())if(r.width>2)add(r);}
+    for(const c of cells){let d=1e9;for(const [x0,y0,x1,y1] of boxes){const dx=Math.max(0,x0-c.bx,c.bx-x1),dy=Math.max(0,y0-c.by,c.by-y1);d=Math.min(d,Math.hypot(dx,dy));}
+      const de=Math.min(c.by,1219-c.by)-12;                       // never sliced by the band's top/bottom edge
+      c.cap=Math.max(0,Math.min((d-MARGIN)/(EH*1.42),de/(EH*1.42)));c.hide=de<16||(d-MARGIN)/(EH*1.42)<0.42;}}   // no room next to the text for even a small emblem: leave the spot empty
+  function draw(n){for(const c of cells){const t=n-ring(c)*LAG,wave=Math.floor(t/P),ph=((t%P)+P)%P,size=SEQ[ph],type='ABCD'[(((c.base+wave)%4)+4)%4],pal=(((wave+ring(c))%4)+4)%4;
+      const rot=(size===2&&((wave%2+2)%2)&&ph>=6)?45:0;let k=size===0?0:Math.min(size===1?.5:1,c.cap),html;
+      if(k<0.42){const r=Math.min(DOTR[(c.base+wave+396)%4],c.cap*75*1.42);html=`<rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" rx="${r*.35}" fill="${PALS[pal].o}"/>`;}
+      else html=`<use href="#${k>=1?'E':'S'}${type}${pal}" transform="scale(${k}) translate(-75 -75)"/>`;
+      if(c.hide)html='';
+      const key=html+rot;if(key!==c.last){c.last=key;c.g.innerHTML=html;}
+      c.g.setAttribute('transform',`translate(${c.cx} ${c.cy}) rotate(${rot})`);}}
+  fetch('assets/emblems.json?v=1').then(r=>r.json()).then(EM=>{let d='';
+    for(let pi=0;pi<4;pi++)for(const t of 'ABCD'){const pal=PALS[pi],body=EM['E'+t].replace(/<symbol[^>]*>/,'').replace('</symbol>','');
+      d+=`<g id="E${t}${pi}">${body.replace(/var\(--(\w+)\)/g,(m,v)=>pal[v])}</g><g id="S${t}${pi}">${body.replace(/var\(--(\w+)\)/g,(m,v)=>SIMPLE[t].includes(v)?pal[v]:'none')}</g>`;}
+    defsEl.innerHTML=d;measure();let n=0,last=0,vis=false;
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting;}).observe(bandSvg);
+    addEventListener('resize',measure);document.fonts&&document.fonts.ready.then(measure);
+    (function tick(ts){if(vis&&ts-last>=1000/12){last=ts;draw(n++);}requestAnimationFrame(tick);})(0);draw(n++);});
+})();
+
+
+
+/* ============ Sponsors tier emblems: Premier = full snowflake, Partner = two-colour diamond-chain (smaller); slide in from the edges on scroll ============ */
+(function(){
+  const arts=[...document.querySelectorAll('#sponsors .spE')];
+  const PALS=[{},{o:'#008FF7',b:'#FF5320',bd:'#FF5320',p:'#FF1FBF',k:'#5B00FF'},{o:'#FF1FBF',b:'#5B00FF',bd:'#5B00FF',p:'#008FF7',k:'#FF5320'},{p:'#FF5320',b:'#FF1FBF',bd:'#FF1FBF',k:'#008FF7'}]
+    .map(o=>({o:'#FF5320',b:'#008FF7',bd:'#0079D2',p:'#5B00FF',k:'#FF1FBF',l:'#B9B0D7',w:'#F5F5F5',...o}));
+  const SIMPLE={A:['o','b'],B:['p','b'],C:['o','p'],D:['bd','p']};
+  fetch('assets/emblems.json?v=1').then(r=>r.json()).then(EM=>{for(const a of arts){const [t,pi,mode]=a.dataset.emb;const pal=PALS[+pi];
+    let body=EM['E'+t].replace(/<symbol[^>]*>/,'').replace('</symbol>','');
+    body=body.replace(/var\(--(\w+)\)/g,(m,v)=>mode==='S'?(SIMPLE[t].includes(v)?pal[v]:'none'):pal[v]);
+    const [x,y,sc,rot]=a.dataset.at.split(' ').map(Number);
+    a.innerHTML=`<g class="spin" transform="rotate(0 ${x} ${y})"><g class="art" transform="translate(${x} ${y}) scale(${sc}) rotate(${rot}) translate(-75 -75)">${body}</g></g>`;
+    // never reach the logos at any rotation: cap the scale by the emblem's bounding radius vs the text column's left edge
+    const art=a.querySelector('.art'),bb=art.getBBox(),r=Math.max(...[[bb.x,bb.y],[bb.x+bb.width,bb.y],[bb.x,bb.y+bb.height],[bb.x+bb.width,bb.y+bb.height]].map(([u,v])=>Math.hypot(u-75,v-75)));
+    const limit=(+a.dataset.max||1e9)-x,k=Math.min(sc,limit/r);art.setAttribute('transform',`translate(${x} ${y}) scale(${k}) rotate(${rot}) translate(-75 -75)`);
+    // drag to turn it around its centre
+    // drag to turn it around its centre, with momentum: a flick keeps it spinning and friction slows it down
+    const spin=a.querySelector('.spin');let ang=0,prev=null,vel=0,lt=0,held=false;
+    const at=e=>{const m=a.ownerSVGElement.getScreenCTM(),cx=m.a*x+m.e,cy=m.d*y+m.f;return Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI;};
+    const set=()=>spin.setAttribute('transform',`rotate(${ang} ${x} ${y})`);
+    a.addEventListener('pointerdown',e=>{held=true;prev=at(e);lt=e.timeStamp;vel=0;a.setPointerCapture(e.pointerId);a.classList.add('drag');document.body.style.userSelect='none';e.preventDefault();});
+    a.addEventListener('pointermove',e=>{if(!held)return;const c=at(e);let d=c-prev;if(d>180)d-=360;if(d<-180)d+=360;
+      const dt=Math.max(1,e.timeStamp-lt);vel=0.7*vel+0.3*(d/dt);ang+=d;prev=c;lt=e.timeStamp;set();});
+    const end=e=>{if(!held)return;held=false;a.classList.remove('drag');document.body.style.userSelect='';if(e&&e.timeStamp-lt>80)vel=0;};
+    a.addEventListener('pointerup',end);a.addEventListener('pointercancel',end);
+    let last=performance.now();(function coast(now){const dt=Math.min(40,now-last);last=now;
+      if(!held&&Math.abs(vel)>0.002){ang+=vel*dt;vel*=Math.pow(0.9965,dt);set();}requestAnimationFrame(coast);})(last);}});
+  // static: the big emblems simply sit there (no slide-in)
+  // the three squares are emblem-pulse cells (same 12 fps beat as the field): dot → two-colour small → full emblem → back; colours/types cycle, 45° snaps
+  const SEQ=[0,0,0,1,2,2,2,2,2,1,0,0],P=12,cellsP=[...document.querySelectorAll('#sponsors .spP')].map(g=>{const [x,y,o]=g.dataset.at.split(' ').map(Number);return {g,x,y,o,last:''};});
+  fetch('assets/emblems.json?v=1').then(r=>r.json()).then(EM=>{
+    const body=(t,pi,simple)=>EM['E'+t].replace(/<symbol[^>]*>/,'').replace('</symbol>','').replace(/var\(--(\w+)\)/g,(m,v)=>simple?(SIMPLE[t].includes(v)?PALS[pi][v]:'none'):PALS[pi][v]);
+    let n=0,lt=0;(function tick(now){if(now-lt>=1000/12){lt=now;n++;
+      for(const c of cellsP){const t=n+c.o,wave=Math.floor(t/P),ph=t%P,size=SEQ[ph],type='ABCD'[(wave+c.o)%4],pi=(wave+c.o)%3,rot=(size===2&&wave%2&&ph>=6)?45:0;
+        const html=size===0?`<rect x="-30" y="-30" width="60" height="60" rx="10" fill="${['#008FF7','#FF5320','#FF1FBF'][(wave+c.o)%3]}"/>`
+          :`<g transform="scale(${size===1?0.6:1.0}) translate(-75 -75)">${body(type,pi,size===1)}</g>`;
+        const key=html+rot;if(key!==c.last){c.last=key;c.g.innerHTML=html;}c.g.setAttribute('transform',`translate(${c.x} ${c.y}) rotate(${rot})`);}}
+      requestAnimationFrame(tick);})(0);});
+})();
+
+/* ============ TBD sections: mirrored decorations that slide in as the section arrives (same eased stagger as the about step) ============ */
+(function(){
+  const NS='http://www.w3.org/2000/svg',secs=[...document.querySelectorAll('.tbd')];
+  const mk=(tag,a,p)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+  const io=t=>1-Math.pow(1-t,3);
+  for(const sec of secs){const svg=sec.querySelector('.tbdArt'),glyph=sec.dataset.glyph,col=sec.dataset.col,emb=sec.dataset.emb,isAst=glyph==='#p-ast';
+    const sides=[];
+    sec._shift=[];for(const side of [1,-1]){const root0=mk('g',{transform:side<0?'translate(1728 0) scale(-1 1)':''},svg),root=mk('g',{},root0);sec._shift.push(root);   // right side mirrors the left; root = outward shift layer
+      const pieces=[];
+      // edge-cropped emblem (full colour, cropped by the screen edge)
+      const eg=mk('g',{},root);mk('use',{href:'#T'+emb,transform:emb[1]==='B'?'translate(75 300) scale(3.4) rotate(45) translate(-75 -75)':'translate(75 300) scale(2.25) translate(-75 -75)'},eg);   
+      pieces.push({g:eg,k:-1});   // diamond-chain emblem is turned 45° so it sits square
+      // outline / faded / solid echoes of the glyph, facing inward (solid closest to the text)
+      // natural size of each glyph, target height, and whether its origin is its centre
+      const G={'#p-ob':{w:134,h:385,H:311,c:0},'#p-dia':{w:283,h:283,H:170,c:1},'#p-lb':{w:112,h:402,H:240,c:0},'#p-ast':{w:195,h:190,H:200,c:1}}[glyph],k=G.H/G.h,w=G.w*k,sw=(2.5/k).toFixed(2);
+      const styles=[{fill:'none',stroke:col,'stroke-opacity':0.75,'stroke-width':sw},
+        {fill:col,'fill-opacity':0.4,stroke:col,'stroke-opacity':0.27,'stroke-width':sw},{fill:col,stroke:col,'stroke-width':sw}];
+      [0,1,2].forEach(i=>{const XC={schedule:[231,311,391],speakers:[258,333,408],prizes:[296.5,456.3,616]}[sec.id],x=XC[i]+14-w/2,g=mk('g',{},root);      // centres measured from the real ink (row by row): each piece just touches the one before it, the first touches the emblem
+        const t=G.c?`translate(${x+w/2} 300) scale(${k})${glyph==='#p-ast'&&i!==1?' rotate(90)':''}`:glyph==='#p-lb'?`translate(${x+w} ${300-G.H/2}) scale(${-k} ${k})`:`translate(${x} ${300-G.H/2}) scale(${k})`;   // brackets mirrored: ] ] ] facing the emblem
+        mk('use',Object.assign({href:glyph,transform:t,'stroke-linejoin':'round'},styles[i]),g);pieces.push({g,k:i});});
+      sides.push(pieces);}
+    sec._sides=sides;
+    const G0={'#p-ob':{w:134,h:385,H:311},'#p-lb':{w:112,h:402,H:240},'#p-ast':{w:195,h:190,H:200}}[glyph],XC0={schedule:391,speakers:408,prizes:616}[sec.id];
+    sec._inner=XC0+14+G0.w*G0.H/G0.h/2;}   // inner edge of the solid glyph, in row units
+  // narrow windows: keep "To be announced!" centred and slide each side outward just enough to leave it clear
+  function fitTBD(){for(const sec of secs){const tx=sec.querySelector('.tbdTx'),rg=document.createRange();rg.selectNodeContents(tx);
+      const tw=rg.getBoundingClientRect().width,W=sec.querySelector('.tbdArt').getBoundingClientRect().width||innerWidth,u=W/1728;
+      const want=(W/2-tw/2-24)/u,shift=Math.max(0,sec._inner-want);sec._shift.forEach(g=>g.setAttribute('transform',`translate(${-shift} 0)`));}}
+  fitTBD();addEventListener('resize',fitTBD);document.fonts&&document.fonts.ready.then(fitTBD);
+  // emblems for these sections: same art and palettes, minus the loose white satellite dots
+  const PALS=[{},{o:'#008FF7',b:'#FF5320',bd:'#FF5320',p:'#FF1FBF',k:'#5B00FF'},{o:'#FF1FBF',b:'#5B00FF',bd:'#5B00FF',p:'#008FF7',k:'#FF5320'},{o:'#5B00FF',b:'#FF1FBF',bd:'#FF1FBF',p:'#FF5320',k:'#008FF7',l:'#FF5320'}]
+    .map(o=>({o:'#FF5320',b:'#008FF7',bd:'#0079D2',p:'#5B00FF',k:'#FF1FBF',l:'#B9B0D7',w:'#F5F5F5',...o}));
+  fetch('assets/emblems.json?v=1').then(r=>r.json()).then(EM=>{for(const sec of secs){const id=sec.dataset.emb,t=id[1],pi=+id[2],pal=PALS[pi];
+    const body=EM['E'+t].replace(/<symbol[^>]*>/,'').replace('</symbol>','').replace(t==='A'?/<path[^>]*var\(--w\)[^>]*>(<\/path>)?/g:/$^/,'').replace(/var\(--(\w+)\)/g,(m,v)=>pal[v]);
+    const d=document.createElementNS(NS,'defs');d.innerHTML=`<g id="T${id}">${body}</g>`;sec.querySelector('.tbdArt').prepend(d);}});
+  function draw(){const vh=innerHeight;
+    for(const sec of secs){const r=sec.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;
+      const d=Math.max(0,Math.min(1,(vh-r.top)/(vh*0.75)));
+      for(const pieces of sec._sides)for(const p of pieces){const e=io(Math.max(0,Math.min(1,d*1.6-(2-p.k)*0.2)));
+        p.g.setAttribute('transform',`translate(${-(1-e)*(520+120*Math.max(0,p.k))} 0)`);}}
+    requestAnimationFrame(draw);}
+  requestAnimationFrame(draw);
+})();
+
+/* ============ Field after Sponsors (copy of the theme band, no text): emblem pulse (~/work/emblem-pulse) with the Kaleidoscope post's rules:
+   big = full emblem, small = two-colour version, dot where there is no room; emblems keep clear of the theme text ============ */
+(function(){
+  const NS='http://www.w3.org/2000/svg',bandSvg=document.getElementById('fdBand'),cellsG=document.getElementById('fdCells'),defsEl=document.getElementById('fdDefs');
+  const KX=2195/1920,KY=1219/1080,PALS=[{},{o:'#008FF7',b:'#FF5320',bd:'#FF5320',p:'#FF1FBF',k:'#5B00FF'},{o:'#FF1FBF',b:'#5B00FF',bd:'#5B00FF',p:'#008FF7',k:'#FF5320'},{o:'#5B00FF',b:'#FF1FBF',bd:'#FF1FBF',p:'#FF5320',k:'#008FF7',l:'#FF5320'}]
+    .map(o=>({o:'#FF5320',b:'#008FF7',bd:'#0079D2',p:'#5B00FF',k:'#FF1FBF',l:'#B9B0D7',w:'#F5F5F5',...o}));
+  const SIMPLE={A:['o','b'],B:['p','b'],C:['o','p'],D:['bd','p']},SEQ=[0,0,0,1,2,2,2,2,2,1,0,0],DOTR=[13,9,16,11],P=12,LAG=2,CX0=1000,CY0=540,MARGIN=34,EH=75*KX;
+  const H=1219,cells=[];   // field now also runs up behind Sponsors (1360) + its own 1219
+  for(let c=-1;c<=9;c++){const odd=((c%2)+2)%2===1,x0=5+230*c;
+    for(let j=-2;j<=6;j++){const y0=(odd?-225:-340)+230*j,type=odd?(j%2===0?'D':'C'):(j%2===0?'B':'A'),cx=x0+75,cy=y0+75;
+      if(cx<-120||cx>2040||cy<-120||cy>H/KY+80)continue;
+      const g=document.createElementNS(NS,'g');cellsG.appendChild(g);
+      cells.push({g,cx,cy,base:'ABCD'.indexOf(type),gx:(cx-CX0)/230,gy:(cy-CY0)/230,bx:2195-KX*cx,by:H-KY*cy,cap:1,last:''});}}
+  const ring=c=>Math.round(Math.abs(c.gx)+Math.abs(c.gy)*2);
+  // text boxes (title + each line of the theme text) in band units, from the live layout
+  function measure(){const br=bandSvg.getBoundingClientRect();if(!br.width)return;const sx=2195/br.width,sy=H/br.height,boxes=[];
+    const add=r=>boxes.push([(r.left-br.left)*sx,(r.top-br.top)*sy,(r.right-br.left)*sx,(r.bottom-br.top)*sy]);
+    for(const el of []){const rg=document.createRange();rg.selectNodeContents(el);let n=0;for(const r of rg.getClientRects())if(r.width>2){add(r);n++;}if(!n)add(el.getBoundingClientRect());}
+    for(const c of cells){let d=1e9;for(const [x0,y0,x1,y1] of boxes){const dx=Math.max(0,x0-c.bx,c.bx-x1),dy=Math.max(0,y0-c.by,c.by-y1);d=Math.min(d,Math.hypot(dx,dy));}
+      const de=Math.min(c.by-190,950-c.by)-12;   // the visible window is band y 190..950: nothing sliced at its edges                       // never sliced by the band's top/bottom edge
+      c.cap=Math.max(0,Math.min((d-MARGIN)/(EH*1.42),de/(EH*1.42)));c.hide=de<16||(d-MARGIN)/(EH*1.42)<0.42;}}   // no room next to the text for even a small emblem: leave the spot empty
+  function draw(n){for(const c of cells){const t=n-ring(c)*LAG,wave=Math.floor(t/P),ph=((t%P)+P)%P,size=SEQ[ph],type='ABCD'[(((c.base+wave)%4)+4)%4],pal=(((wave+ring(c))%4)+4)%4;
+      const rot=(size===2&&((wave%2+2)%2)&&ph>=6)?45:0;let k=size===0?0:Math.min(size===1?.5:1,c.cap),html;
+      if(k<0.42){const r=Math.min(DOTR[(c.base+wave+396)%4],c.cap*75*1.42);html=`<rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" rx="${r*.35}" fill="${PALS[pal].o}"/>`;}
+      else html=`<use href="#F${k>=1?'E':'S'}${type}${pal}" transform="scale(${k}) translate(-75 -75)"/>`;
+      if(c.hide)html='';
+      const key=html+rot;if(key!==c.last){c.last=key;c.g.innerHTML=html;}
+      c.g.setAttribute('transform',`translate(${c.cx} ${c.cy}) rotate(${rot})`);}}
+  fetch('assets/emblems.json?v=1').then(r=>r.json()).then(EM=>{let d='';
+    for(let pi=0;pi<4;pi++)for(const t of 'ABCD'){const pal=PALS[pi],body=EM['E'+t].replace(/<symbol[^>]*>/,'').replace('</symbol>','');
+      d+=`<g id="FE${t}${pi}">${body.replace(/var\(--(\w+)\)/g,(m,v)=>pal[v])}</g><g id="FS${t}${pi}">${body.replace(/var\(--(\w+)\)/g,(m,v)=>SIMPLE[t].includes(v)?pal[v]:'none')}</g>`;}
+    defsEl.innerHTML=d;measure();let n=0,last=0,vis=false;
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting;}).observe(bandSvg);
+    addEventListener('resize',measure);document.fonts&&document.fonts.ready.then(measure);
+    (function tick(ts){if(vis&&ts-last>=1000/12){last=ts;draw(n++);}requestAnimationFrame(tick);})(0);draw(n++);});
+})();
+
+
+
+/* ============ Footer: the lockup, centred, in the "faded" style (low-opacity fill + full outline), page ends at its bottom ============ */
+(function(){const svg=document.getElementById('footArt');if(!svg||typeof buildLockup!=='function')return;
+  const lk=document.createElementNS('http://www.w3.org/2000/svg','g');svg.appendChild(lk);const G=buildLockup(lk,true);
+  const k=0.85*1728/1063,w=1063*k;lk.setAttribute('transform',`translate(${(1728-w)/2-383*k} ${34-390*k}) scale(${k})`);   // lockup spans x 383..1446, y 390..792 in its own space
+  const sw=2.5/k;   // 2.5 page units
+  lk.querySelectorAll('use,path').forEach(e=>{if(G.word.contains(e))return;const f=e.getAttribute('fill')||e.closest('[fill]')?.getAttribute('fill');if(!f)return;
+    e.setAttribute('fill',f);e.setAttribute('fill-opacity',0.4);e.setAttribute('stroke',f);e.setAttribute('stroke-opacity',0.75);e.setAttribute('stroke-width',sw);e.setAttribute('stroke-linejoin','round');});
+  // echo pattern (mockup 1:02): beyond the faded lockup, a SOLID brace then an OUTLINE brace step out to the left, and a SOLID [ steps out to the right
+  {const B='#008FF7',mkU=(par,at)=>{const u=document.createElementNS('http://www.w3.org/2000/svg','use');for(const q in at)u.setAttribute(q,at[q]);par.appendChild(u);return u;};
+    const bx=+G.brace.getAttribute('x'),by=+G.brace.getAttribute('y');
+    mkU(G.left,{href:'#p-brace',x:bx-204,y:by,fill:'none',stroke:B,'stroke-opacity':0.75,'stroke-width':2.5/k,'stroke-linejoin':'round'});
+    mkU(G.left,{href:'#p-brace',x:bx-102,y:by,fill:B});
+    mkU(G.lb.parentNode,{href:'#p-lb',transform:'translate(110 0) '+(G.lb.getAttribute('transform')||''),fill:B});}
+  // hover easter egg, same as the hero's {-] face: flicker through shapes, land on an expression, brow lifts, dash returns
+  {const B='#008FF7',kids=[...glyphG.children],cl=kids.map(n=>{const c=n.cloneNode(true);c.setAttribute('opacity',0);c.removeAttribute('class');
+      c.querySelectorAll('*').forEach(q=>{const f=q.getAttribute('fill');if(f&&f!=='none')q.setAttribute('fill',B);
+        if(q.getAttribute('stroke')||c.getAttribute('stroke'))q.setAttribute('stroke',B);});
+      if(c.getAttribute('fill'))c.setAttribute('fill',B);if(c.getAttribute('stroke'))c.setAttribute('stroke',B);G.left.appendChild(c);return c;});
+    const M=n=>cl[kids.indexOf(n)],FL=flashG.map(M),EX=EXPR.map(M),info=new Map(kids.map((n,i)=>[cl[i],n]));
+    const plc=(c,sc)=>{const o=info.get(c);c.setAttribute('transform',o.flat?`translate(${CX} ${CY}) scale(${sc}) translate(${-CX} ${-CY})`:`translate(${CX} ${CY}) scale(${sc}) translate(${-o.G.w/2} ${-o.G.h/2})`);};
+    const only=c=>cl.forEach(x=>x.setAttribute('opacity',x===c?1:0));
+    const st={t0:-1,face:null,last:null,flick:null};
+    const hit=document.createElementNS('http://www.w3.org/2000/svg','rect');Object.entries({x:730,y:380,width:363,height:422,fill:'transparent'}).forEach(([q,v])=>hit.setAttribute(q,v));G.left.appendChild(hit);
+    const go=()=>{const n=performance.now();if(st.t0>0&&n-st.t0<1100)return;let f;do{f=EX[Math.floor(Math.random()*EX.length)];}while(f===st.last);
+      st.last=f;st.face=f;st.t0=n;st.flick=[0,1,2,3].map(()=>FL[Math.floor(Math.random()*FL.length)]);run();};
+    hit.addEventListener('mouseenter',go);hit.addEventListener('click',()=>{st.t0=-1;go();});
+    function run(){const e=performance.now()-st.t0;G.brace.removeAttribute('transform');
+      if(e<300){G.dash.setAttribute('opacity',0);const f=st.flick[Math.min(3,Math.floor(e/75))];plc(f,mix(.78,1,ease.back(seg(e%75,0,50))));only(f);}
+      else if(e<1000){G.dash.setAttribute('opacity',0);plc(st.face,mix(.6,1.08,ease.back(seg(e,300,160))));only(st.face);G.brace.setAttribute('transform',`translate(0 ${-16*Math.sin(Math.PI*clamp((e-300)/700))})`);}
+      else if(e<1160){only(null);G.dash.setAttribute('opacity',1);G.dash.setAttribute('transform',`translate(${CX} ${CY}) scale(${mix(.5,1,ease.back(seg(e,1000,160)))}) translate(${-CX} ${-CY})`);}
+      else{only(null);G.dash.removeAttribute('transform');G.dash.setAttribute('opacity',1);st.t0=-1;return;}
+      requestAnimationFrame(run);}}
+  // wordmark: letters and the 0's slash drawn solid, then faded as ONE layer so the slash merges into the 0 (no overlap seam)
+  // ...and the faint echo edge traced around the MERGED shape (a filter ring), so the slash/0 crossing shows no inner line
+  const NS='http://www.w3.org/2000/svg',df=document.createElementNS(NS,'defs');df.innerHTML=`<filter id="wordEcho" x="-5%" y="-5%" width="110%" height="110%">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="${1.4/k}" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="ring"/>
+    <feFlood flood-color="#FAFAFA" flood-opacity="0.7"/><feComposite in2="ring" operator="in" result="edge"/>
+    <feFlood flood-color="#FAFAFA" flood-opacity="0.4"/><feComposite in2="SourceAlpha" operator="in" result="fill"/>
+    <feMerge><feMergeNode in="fill"/><feMergeNode in="edge"/></feMerge></filter>`;svg.prepend(df);
+  G.word.setAttribute('filter','url(#wordEcho)');
+  // "With <3, ScottyLabs" sits right after the 7 of 2027, on its baseline
+  const fn=document.querySelector('#foot .fnav'),seven=G.letters[G.letters.length-1];
+  const putCredit=()=>{if(!fn)return;const f=document.getElementById('foot').getBoundingClientRect(),r=seven.getBoundingClientRect();
+    fn.style.left=(r.right-f.left+Math.max(12,r.height*0.1))+'px';fn.style.top=(r.top-f.top)+'px';};
+  putCredit();addEventListener('resize',putCredit);document.fonts&&document.fonts.ready.then(putCredit);
+})();
+
+/* ============ phone rows for the about step (Figma 1189:7470, 774 wide) ============ */
+(function(){const r1=document.getElementById('mRow1'),r2=document.getElementById('mRow2');if(!r1)return;
+  const O='#FF5320',S=(k)=>[{fill:'none',stroke:O,'stroke-opacity':0.75,'stroke-width':2.5/k},{fill:O,'fill-opacity':0.4,stroke:O,'stroke-opacity':0.27,'stroke-width':2.5/k},{fill:O}];
+  const attrs=st=>Object.entries(st||{}).map(([a,b])=>`${a}="${b}"`).join(' ');
+  const piece=(k,side,inner)=>`<g class="mp" data-k="${k}" data-side="${side}">${inner}</g>`;
+  const u=(href,tf,st)=>`<use href="${href}" transform="${tf}" ${attrs(st)} stroke-linejoin="round"/>`;
+  // row 1: snowflake (left, cropped) | outline * | faded * (sideways) | solid * | snowflake (right, cropped)
+  const ka=195/195;let h='';
+  h+=piece(-1,-1,u('#EC0','translate(34 349) scale(2.32) translate(-75 -75)'));
+  [[262,1],[428,0],[582,1]].forEach(([x,rot],i)=>{h+=piece(i,-1,u('#p-ast',`translate(${x} 349) scale(${ka})${rot?' rotate(90)':''}`,S(ka)[i]));});
+  h+=piece(-1,1,u('#EC0','translate(796 349) scale(2.32) translate(-75 -75)'));
+  r1.innerHTML=h;
+  // row 2: frame emblem | { { {  } } } | frame emblem   (braces 120x324 frames, step 80, Figma x)
+  const kb=314/385,bw=134*kb,y0=930-314/2;h='';
+  h+=piece(-1,-1,u('#TEA0','translate(-50 930) scale(2.25) translate(-75 -75)'))+piece(-1,1,u('#TEA0','translate(824 930) scale(2.25) translate(-75 -75)'));
+  [[150,0],[230,1],[310,2]].forEach(([cx,i])=>{h+=piece(i,-1,u('#p-ob',`translate(${cx-bw/2} ${y0}) scale(${kb})`,S(kb)[i]));h+=piece(i,1,u('#p-ob',`translate(${774-cx+bw/2} ${y0}) scale(${-kb} ${kb})`,S(kb)[i]));});
+  r2.innerHTML=h;})();
+
+/* ============ sponsor logos: equal visual area per tier (height = base / sqrt(aspect)), Mechanize wordmark, tier emblems ============ */
+(function(){const BASE={'tier--title':[90,40],'tier--premier':[62,26],'tier--partner':[44,19]},ICON={'tier--title':'SA0','tier--premier':'SC0','tier--partner':'SB0'};
+  for(const t of document.querySelectorAll('#sponsors .tier')){const key=[...t.classList].find(c=>BASE[c]);if(!key)continue;
+    const h3=t.querySelector('h3');if(h3&&!h3.querySelector('.tIcon'))h3.insertAdjacentHTML('afterbegin',`<svg class="tIcon" viewBox="0 0 150 150" aria-hidden="true"><use href="#${ICON[key]}"/></svg>`);
+    for(const img of t.querySelectorAll('img')){
+      if(img.alt.toLowerCase()==='mechanize'&&!img.parentNode.querySelector('.wm'))img.insertAdjacentHTML('afterend','<span class="wm">Mechanize</span>');
+      const size=()=>{const a=(img.naturalWidth&&img.naturalHeight)?img.naturalWidth/img.naturalHeight:3,[d,m]=BASE[key];
+        img.style.height=innerWidth<=700?`${m/Math.sqrt(a)}px`:`calc(max(${m}px, ${d}/1728*100vw) / ${Math.sqrt(a)})`;};
+      if(img.complete)size();else img.addEventListener('load',size);addEventListener('resize',size);}}
+})();
+</script>
+</body>
 </html>
