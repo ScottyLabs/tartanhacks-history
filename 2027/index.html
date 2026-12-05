@@ -250,6 +250,29 @@
     #foot .contactM{display:block;position:absolute;left:0;right:0;top:10px;text-align:center;z-index:2;font:500 11px/1.3 "SF Pro Rounded",ui-rounded,system-ui,sans-serif;color:#FAFAFA}
     #foot .contactM a{color:inherit;text-decoration:none}
   }
+
+  #sponsors .spAsk{margin:0;color:#FAFAFA;font:300 max(15px,calc(24/1728*100vw))/1.3 "SF Pro Rounded",ui-rounded,system-ui,sans-serif}
+  #sponsors .spAsk a{color:#008FF7;text-decoration:none}
+  #sponsors .spAsk a:hover{color:var(--orange)}
+  @media (max-width:700px){#sponsors .spAsk{text-align:center;font-size:15px}}
+
+  /* credit: its own line in the footer's top-left corner (top centre on phones), away from the contacts */
+  #foot .fnav .ask:first-child{margin-top:0}
+  #foot .madeTop{position:absolute;right:var(--pad);top:10px;text-align:right;margin:0;z-index:2;color:#FAFAFA;font:500 max(9px,calc(12/1728*100vw))/1.2 "SF Pro Rounded",ui-rounded,system-ui,sans-serif;letter-spacing:-0.02em}
+  #foot .madeTop a{color:inherit;text-decoration:none}
+  #foot .madeTop a:hover{color:var(--orange)}
+  @media (max-width:700px){
+    /* phones: a band above the lockup for the contacts and the credit, so nothing sits on the letters */
+    #foot{height:calc(590/1728*100vw + 74px)!important}
+    #footArt{top:74px!important;height:calc(590/1728*100vw)!important}
+    #foot .madeTop{left:0;right:0;top:50px;text-align:center;font-size:9px}
+  }
+
+  /* desktop: contacts at the top of the block beside 2027, credit anchored to its bottom (the 7's baseline) */
+  #foot .fnav{display:flex!important;flex-direction:column}
+  #foot .fnav .made2{margin-top:auto}
+  #foot .madeTop{display:none}
+  @media (max-width:700px){#foot .fnav .made2{display:none}#foot .madeTop{display:block}}
 </style>
 </head>
 <body class="locked">
@@ -413,7 +436,8 @@
         </ul>
       </div>
       <!-- sponsors:end -->
-</div></section><section id="field" aria-hidden="true"><svg id="fdBand" viewBox="0 0 2195 1219" preserveAspectRatio="none"><defs id="fdDefs"></defs><g id="fdCells" transform="matrix(-1.14323 0 0 -1.12870 2195 1219)"></g></svg></section><footer id="foot"><p class="contactM">questions? <a href="mailto:tartanhacks@scottylabs.org">tartanhacks@scottylabs.org</a></p><nav class="fnav" aria-label="Footer"><span class="made">with &lt;3,<br><a href="https://scottylabs.org" target="_blank" rel="noopener">Scottylabs</a></span><span class="ask">questions?<br><a href="mailto:tartanhacks@scottylabs.org">tartanhacks@scottylabs.org</a></span></nav><svg id="footArt" viewBox="0 0 1728 590" aria-label="TartanHacks 2027"></svg></footer>
+      <p class="spAsk">Interested in sponsoring? <a href="mailto:sponsorship@scottylabs.org">sponsorship@scottylabs.org</a></p>
+</div></section><section id="field" aria-hidden="true"><svg id="fdBand" viewBox="0 0 2195 1219" preserveAspectRatio="none"><defs id="fdDefs"></defs><g id="fdCells" transform="matrix(-1.14323 0 0 -1.12870 2195 1219)"></g></svg></section><footer id="foot"><p class="madeTop">with &lt;3, <a href="https://scottylabs.org" target="_blank" rel="noopener">Scottylabs</a></p><p class="contactM">questions? <a href="mailto:tartanhacks@scottylabs.org">tartanhacks@scottylabs.org</a><br>sponsoring? <a href="mailto:sponsorship@scottylabs.org">sponsorship@scottylabs.org</a></p><nav class="fnav" aria-label="Footer"><span class="ask">questions?<br><a href="mailto:tartanhacks@scottylabs.org">tartanhacks@scottylabs.org</a></span><span class="ask">sponsoring?<br><a href="mailto:sponsorship@scottylabs.org">sponsorship@scottylabs.org</a></span><span class="made2">with &lt;3, <a href="https://scottylabs.org" target="_blank" rel="noopener">Scottylabs</a></span></nav><svg id="footArt" viewBox="0 0 1728 590" aria-label="TartanHacks 2027"></svg></footer>
 </div>
 <div class="after" aria-hidden="true"></div>
 
@@ -965,7 +989,7 @@ document.getElementById('replay').addEventListener('click',e=>{e.preventDefault(
   // "With <3, ScottyLabs" sits right after the 7 of 2027, on its baseline
   const fn=document.querySelector('#foot .fnav'),seven=G.letters[G.letters.length-1];
   const putCredit=()=>{if(!fn)return;const f=document.getElementById('foot').getBoundingClientRect(),r=seven.getBoundingClientRect();
-    fn.style.left=(r.right-f.left+Math.max(12,r.height*0.1))+'px';fn.style.top=(r.top-f.top)+'px';};
+    fn.style.left=(r.right-f.left+Math.max(12,r.height*0.1))+'px';fn.style.top=(r.top-f.top)+'px';fn.style.height=r.height+'px';};
   putCredit();addEventListener('resize',putCredit);document.fonts&&document.fonts.ready.then(putCredit);
 })();
 
