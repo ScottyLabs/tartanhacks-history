@@ -237,6 +237,16 @@
      smaller screens let it flow (the per-line tracking and breaks only apply while the text is at its designed size) */
   #theme .tx .gap{display:block;height:1.15em}
   @media (min-width:1101px){#theme .tx .ln{display:block;white-space:nowrap;letter-spacing:var(--ls)}}
+
+  /* footer contact: under the credit beside 2027; on phones it gets its own line at the top of the footer */
+  #foot .fnav .made,#foot .fnav .ask{display:block}
+  #foot .fnav .ask{margin-top:1.1em}
+  #foot .contactM{display:none}
+  @media (max-width:700px){
+    #foot .fnav .ask{display:none}
+    #foot .contactM{display:block;position:absolute;left:0;right:0;top:10px;text-align:center;z-index:2;font:500 11px/1.3 "SF Pro Rounded",ui-rounded,system-ui,sans-serif;color:#FAFAFA}
+    #foot .contactM a{color:inherit;text-decoration:none}
+  }
 </style>
 </head>
 <body class="locked">
@@ -400,7 +410,7 @@
         </ul>
       </div>
       <!-- sponsors:end -->
-</div></section><section id="field" aria-hidden="true"><svg id="fdBand" viewBox="0 0 2195 1219" preserveAspectRatio="none"><defs id="fdDefs"></defs><g id="fdCells" transform="matrix(-1.14323 0 0 -1.12870 2195 1219)"></g></svg></section><footer id="foot"><nav class="fnav" aria-label="Footer"><span class="made">with &lt;3,<br><a href="https://scottylabs.org" target="_blank" rel="noopener">Scottylabs</a></span></nav><svg id="footArt" viewBox="0 0 1728 590" aria-label="TartanHacks 2027"></svg></footer>
+</div></section><section id="field" aria-hidden="true"><svg id="fdBand" viewBox="0 0 2195 1219" preserveAspectRatio="none"><defs id="fdDefs"></defs><g id="fdCells" transform="matrix(-1.14323 0 0 -1.12870 2195 1219)"></g></svg></section><footer id="foot"><p class="contactM">questions? <a href="mailto:tartanhacks@scottylabs.org">tartanhacks@scottylabs.org</a></p><nav class="fnav" aria-label="Footer"><span class="made">with &lt;3,<br><a href="https://scottylabs.org" target="_blank" rel="noopener">Scottylabs</a></span><span class="ask">questions?<br><a href="mailto:tartanhacks@scottylabs.org">tartanhacks@scottylabs.org</a></span></nav><svg id="footArt" viewBox="0 0 1728 590" aria-label="TartanHacks 2027"></svg></footer>
 </div>
 <div class="after" aria-hidden="true"></div>
 
