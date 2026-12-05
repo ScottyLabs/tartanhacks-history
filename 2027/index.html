@@ -286,7 +286,7 @@
 <section id="theme" aria-label="Theme">
   <svg id="band" viewBox="0 0 2195 1219" preserveAspectRatio="none" aria-hidden="true"><defs id="bandDefs"></defs><g id="bandCells" transform="matrix(-1.14323 0 0 -1.12870 2195 1219)"></g></svg>
   <h2 class="ttl">Kaleidoscope</h2>
-  <p class="tx"><span class="ln" style="--ls:-0.0021em">This year’s TartanHacks theme is Kaleidoscope. Kaleidoscopes </span><span class="ln" style="--ls:0.0101em">take a handful of simple, individual pieces and transform them </span><span class="ln" style="--ls:-0.0116em">into seemingly endless patterns. With each turn, the same pieces </span><span class="ln" style="--ls:0.0027em">come together in new and surprising ways. TartanHacks works </span><span class="ln" style="--ls:0.0124em">the same way, bringing together people with all kinds of skills, </span><span class="ln" style="--ls:-0.0039em">backgrounds, and perspectives to see what they can create in a </span><span class="ln" style="--ls:0.0067em">single weekend of building, learning, and meeting new people.</span><span class="gap"></span><span class="ln" style="--ls:0.0020em">The kaleidoscope represents the very spirit of experimentation, </span><span class="ln" style="--ls:-0.0046em">collaboration and possibility that sits at the heart of a hackathon.</span></p>
+  <p class="tx"><span class="ln" style="--ls:0.0042em">Turn a kaleidoscope and the very same pieces fall into a </span><span class="ln" style="--ls:0.0066em">brand-new pattern. That’s the spirit of experimentation, </span><span class="ln" style="--ls:0.0000em">collaboration, and possibility at the heart of a hackathon.</span><span class="gap"></span><span class="ln" style="--ls:0.0034em">TartanHacks brings together people from every skill set, </span><span class="ln" style="--ls:0.0128em">background, and perspective, each with their own way </span><span class="ln" style="--ls:0.0069em">of looking at the world, for a single weekend of building, </span><span class="ln" style="--ls:0.0130em">learning, and meeting new people. Bring yours, borrow </span><span class="ln" style="--ls:0.0075em">someone else’s, and build TartanHacks 2027 together.</span></p>
 </section>
 <div id="tbaWrap">
 <section class="tba tbd" id="schedule" aria-label="Schedule" data-glyph="#p-ob" data-gw="134" data-emb="EA0" data-col="#FF5320"><svg class="tbdArt" viewBox="0 0 1728 566" aria-hidden="true"></svg><h2>Schedule</h2><p class="tbdTx">To be announced!</p></section>
@@ -989,7 +989,7 @@ document.getElementById('replay').addEventListener('click',e=>{e.preventDefault(
    so every line runs close to the full measure (a near-rectangle without justifying), then re-centre it ============ */
 (function(){const tx=document.querySelector('#theme .tx');if(!tx)return;
   function fit(){tx.style.width='';tx.style.left='';
-    if(innerWidth>1100){const fs=parseFloat(getComputedStyle(tx).fontSize),W=Math.ceil(615/24*fs)+2;tx.style.width=W+'px';tx.style.left=`calc(50vw - ${W/2}px)`;return;}
+    if(innerWidth>1100){const fs=parseFloat(getComputedStyle(tx).fontSize),W=Math.ceil(547.4/24*fs)+2;tx.style.width=W+'px';tx.style.left=`calc(50vw - ${W/2}px)`;return;}
     const full=tx.getBoundingClientRect().width,h0=tx.offsetHeight;
     let lo=full*0.6,hi=full;for(let i=0;i<14;i++){const m=(lo+hi)/2;tx.style.width=m+'px';if(tx.offsetHeight>h0)lo=m;else hi=m;}
     tx.style.width=Math.ceil(hi)+'px';tx.style.left=`calc(50vw - ${Math.ceil(hi)/2}px)`;}
