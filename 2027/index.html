@@ -462,6 +462,10 @@ const ART=[2753,1483], FRAME=ART; // the tool's frame
 function artScale(vw,vh){return Math.min(0.92*vw,0.82*vh*FRAME[0]/FRAME[1])/FRAME[0];}   // css px per art unit
 // Same sampling as ~/work/kaleido-vector.html (mirror-tiled frame = the variation). The pattern's outer edge is made of WHOLE shapes:
 // an id map stores each shape's centre, and a shape is drawn only if that centre is within rf of the middle → flower edge, nothing sliced.
+// centre of the whole hero block (symbols row down to the buttons), so the pattern rings sit evenly around all of it
+function heroMid(hh){const S=document.getElementById('syms'),C=document.getElementById('cta');if(!S||!C)return hh/2;
+  const h=hero.getBoundingClientRect(),a=S.getBoundingClientRect(),b=C.getBoundingClientRect();if(!a.height||!b.height)return hh/2;
+  return ((a.top+b.bottom)/2)-h.top;}
 function Kaleido(canvas, urls, place){
   const gl=canvas.getContext('webgl',{premultipliedAlpha:false});
   const k={t:0,rev:1e6,spin:0,rf:1e6,ready:false,draw(){},resize(){},use(){},load(){}};if(!gl)return k;
@@ -489,7 +493,7 @@ function Kaleido(canvas, urls, place){
   let zoom=1,ctr=[0,0];
   k.resize=function(){const dpr=Math.min(2,devicePixelRatio||1),vw=canvas.clientWidth,ch=canvas.clientHeight,hh=hero.clientHeight;
     // phones: the lockup is wide relative to the screen, so the whole pattern scales up (same look, bigger clear centre)
-    canvas.width=Math.round(vw*dpr);canvas.height=Math.round(ch*dpr);const sc=artScale(vw,hh)*KAL.scale*(vw<=700?1.8:1);zoom=sc*dpr;ctr=[canvas.width/2,canvas.height-hh/2*dpr];
+    canvas.width=Math.round(vw*dpr);canvas.height=Math.round(ch*dpr);const sc=artScale(vw,hh)*KAL.scale*(vw<=700?1.8:1);zoom=sc*dpr;ctr=[canvas.width/2,canvas.height-heroMid(hh)*dpr];
     // edge of the flower: wide enough to fill the hero's sides, and its bottom lands in the scroll area below
     k.rf=Math.max(Math.hypot(vw/2,hh/2),hh/2+0.3*innerHeight)/sc+260; // edge sits past the hero's corners, so shapes never pop in/out on screen
     k.clip=[-1e9,-1e9,1e9,1e9];if(place){const P=place(canvas.width,canvas.height,dpr);ctr=P.ctr;zoom=P.zoom;k.rf=P.rf;if(P.clip)k.clip=P.clip;}
