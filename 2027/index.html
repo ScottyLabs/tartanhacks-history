@@ -284,6 +284,10 @@
     .fieldContact .fcMade{margin-top:8px;font-size:8.5px;opacity:.8}
     .fieldContact a{color:inherit;text-decoration:none}
   }
+  /* footer contacts: lighter weight, labels a step down from the emails */
+  #foot .contactM,#foot .fnav,#foot .madeTop{font-weight:400!important}
+  #foot .lbl{opacity:.5}
+  #foot .contactM .lbl{display:inline!important}
 </style>
 </head>
 <body class="locked">
@@ -448,7 +452,7 @@
       </div>
       <!-- sponsors:end -->
       <p class="spAsk">Interested in sponsoring? <a href="mailto:sponsorship@scottylabs.org">sponsorship@scottylabs.org</a></p>
-</div></section><section id="field"><svg id="fdBand" viewBox="0 0 2195 1219" preserveAspectRatio="none"><defs id="fdDefs"></defs><g id="fdCells" transform="matrix(-1.14323 0 0 -1.12870 2195 1219)"></g></svg></section><footer id="foot"><p class="madeTop">with &lt;3, <a href="https://scottylabs.org" target="_blank" rel="noopener">Scottylabs</a></p><p class="contactM"><span>questions? <a href="mailto:tartanhacks@scottylabs.org">tartanhacks@scottylabs.org</a></span><span>sponsoring? <a href="mailto:sponsorship@scottylabs.org">sponsorship@scottylabs.org</a></span></p><nav class="fnav" aria-label="Footer"><span class="ask">questions?<br><a href="mailto:tartanhacks@scottylabs.org">tartanhacks@scottylabs.org</a></span><span class="ask">sponsoring?<br><a href="mailto:sponsorship@scottylabs.org">sponsorship@scottylabs.org</a></span><span class="made2">with &lt;3, <a href="https://scottylabs.org" target="_blank" rel="noopener">Scottylabs</a></span></nav><svg id="footArt" viewBox="0 0 1728 590" aria-label="TartanHacks 2027"></svg></footer>
+</div></section><section id="field"><svg id="fdBand" viewBox="0 0 2195 1219" preserveAspectRatio="none"><defs id="fdDefs"></defs><g id="fdCells" transform="matrix(-1.14323 0 0 -1.12870 2195 1219)"></g></svg></section><footer id="foot"><p class="madeTop">with &lt;3, <a href="https://scottylabs.org" target="_blank" rel="noopener">Scottylabs</a></p><p class="contactM"><span><span class="lbl">questions?</span> <a href="mailto:tartanhacks@scottylabs.org">tartanhacks@scottylabs.org</a></span><span><span class="lbl">sponsoring?</span> <a href="mailto:sponsorship@scottylabs.org">sponsorship@scottylabs.org</a></span></p><nav class="fnav" aria-label="Footer"><span class="ask"><span class="lbl">questions?</span><br><a href="mailto:tartanhacks@scottylabs.org">tartanhacks@scottylabs.org</a></span><span class="ask"><span class="lbl">sponsoring?</span><br><a href="mailto:sponsorship@scottylabs.org">sponsorship@scottylabs.org</a></span><span class="made2">with &lt;3, <a href="https://scottylabs.org" target="_blank" rel="noopener">Scottylabs</a></span></nav><svg id="footArt" viewBox="0 0 1728 590" aria-label="TartanHacks 2027"></svg></footer>
 </div>
 <div class="after" aria-hidden="true"></div>
 
@@ -941,7 +945,7 @@ document.getElementById('replay').addEventListener('click',e=>{e.preventDefault(
     const add=r=>boxes.push([(r.left-br.left)*sx,(r.top-br.top)*sy,(r.right-br.left)*sx,(r.bottom-br.top)*sy]);
     for(const el of [...document.querySelectorAll('#field .fieldContact span,#field .fieldContact .fcMade')].filter(e=>e.offsetWidth)){const rg=document.createRange();rg.selectNodeContents(el);let n=0;for(const r of rg.getClientRects())if(r.width>2){add(r);n++;}if(!n)add(el.getBoundingClientRect());}
     for(const c of cells){let d=1e9;for(const [x0,y0,x1,y1] of boxes){const dx=Math.max(0,x0-c.bx,c.bx-x1),dy=Math.max(0,y0-c.by,c.by-y1);d=Math.min(d,Math.hypot(dx,dy));}
-      const de=(innerWidth<=700?Math.min(c.by,H-c.by):Math.min(c.by-190,950-c.by))-12;   // the visible window is band y 190..950: nothing sliced at its edges                       // never sliced by the band's top/bottom edge
+      const de=Math.min(c.by-190,950-c.by)-12;   // the visible window is band y 190..950: nothing sliced at its edges                       // never sliced by the band's top/bottom edge
       c.cap=Math.max(0,Math.min((d-MARGIN)/(EH*1.42),de/(EH*1.42)));c.hide=de<16||(d-MARGIN)/(EH*1.42)<0.42;}}   // no room next to the text for even a small emblem: leave the spot empty
   function draw(n){for(const c of cells){const t=n-ring(c)*LAG,wave=Math.floor(t/P),ph=((t%P)+P)%P,size=SEQ[ph],type='ABCD'[(((c.base+wave)%4)+4)%4],pal=(((wave+ring(c))%4)+4)%4;
       const rot=(size===2&&((wave%2+2)%2)&&ph>=6)?45:0;let k=size===0?0:Math.min(size===1?.5:1,c.cap),html;
