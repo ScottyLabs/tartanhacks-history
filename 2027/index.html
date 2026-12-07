@@ -212,7 +212,7 @@
   #sponsors h2{position:static!important;margin:0 0 calc(70/1728*100vw)!important;text-align:left!important}
   #sponsors .tier{margin:0 0 calc(64/1728*100vw)}
   #sponsors .tier h3{margin:0 0 calc(28/1728*100vw);color:#008FF7;font:300 max(15px,calc(25/1728*100vw))/1.15 "SF Pro Rounded",ui-rounded,system-ui,sans-serif}
-  #sponsors .tier ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:calc(449/1728*100vw) calc(256/1728*100vw) max-content;justify-content:start}
+  #sponsors .tier ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,calc(340/1728*100vw));justify-content:start}   /* three equal columns: even spacing across, same columns in every tier */
   #sponsors .tier--title ul{grid-auto-rows:calc(110/1728*100vw)}
   #sponsors .tier--premier ul{grid-auto-rows:calc(87/1728*100vw)}
   #sponsors .tier--partner ul{grid-auto-rows:calc(66/1728*100vw)}
@@ -220,7 +220,7 @@
   #sponsors .tier a{display:flex;align-items:center;gap:calc(12/1728*100vw)}
   /* every logo in white; white parts knocked out stay readable on the dark ground */
   #sponsors .tier img{display:block;width:auto;filter:grayscale(1) brightness(.6) contrast(4) invert(1)}
-  #sponsors .tier .wm{color:#FAFAFA;font:400 max(18px,calc(40/1728*100vw))/1 Georgia,"Times New Roman",serif}
+  #sponsors .tier .wm{color:#FAFAFA;font:400 max(12px,calc(25/1728*100vw))/1 Georgia,"Times New Roman",serif}
   .tIcon{display:none}
   @media (max-width:700px){
     #sponsors{min-height:0;padding:56px 24px 40px!important}
@@ -234,7 +234,7 @@
     #sponsors .tier li{width:50%;justify-content:center;height:58px}
     #sponsors .tier--title li{width:100%;height:72px}
     #sponsors .tier--partner li{height:42px}
-    #sponsors .tier .wm{font-size:20px}
+    #sponsors .tier .wm{font-size:12.5px}
   }
 
   /* theme text: hand-set lines, each tracked to the same measure, so the block is a clean rectangle (desktop);
@@ -1061,7 +1061,8 @@ document.getElementById('replay').addEventListener('click',e=>{e.preventDefault(
     const h3=t.querySelector('h3');if(h3&&!h3.querySelector('.tIcon'))h3.insertAdjacentHTML('afterbegin',`<svg class="tIcon" viewBox="0 0 150 150" aria-hidden="true"><use href="#${ICON[key]}"/></svg>`);
     for(const img of t.querySelectorAll('img')){
       if(img.alt.toLowerCase()==='mechanize'&&!img.parentNode.querySelector('.wm'))img.insertAdjacentHTML('afterend','<span class="wm">Mechanize</span>');
-      const size=()=>{const a=(img.naturalWidth&&img.naturalHeight)?img.naturalWidth/img.naturalHeight:3,[d,m]=BASE[key];
+      const MZ=img.alt.toLowerCase()==='mechanize'?0.62:1;   // icon + wordmark scaled down so its row matches the others
+      const size=()=>{const a=(img.naturalWidth&&img.naturalHeight)?img.naturalWidth/img.naturalHeight:3,[d0,m0]=BASE[key],d=d0*MZ,m=m0*MZ;
         img.style.height=innerWidth<=700?`${m/Math.sqrt(a)}px`:`calc(max(${m}px, ${d}/1728*100vw) / ${Math.sqrt(a)})`;};
       if(img.complete)size();else img.addEventListener('load',size);addEventListener('resize',size);}}
 })();
