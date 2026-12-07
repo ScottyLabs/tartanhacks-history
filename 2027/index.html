@@ -303,7 +303,7 @@
   body.menuOpen #mnav nav a{transform:none;opacity:1}
   #mnav nav a:nth-child(2){transition-delay:.03s}#mnav nav a:nth-child(3){transition-delay:.06s}#mnav nav a:nth-child(4){transition-delay:.09s}#mnav nav a:nth-child(5){transition-delay:.12s}
   #mnav nav a:active,#mnav nav a:hover{color:var(--orange)}
-  #mnav .mnavCta{display:flex;flex-direction:column;gap:12px}#mnav .mnavCta .btn{display:block;text-align:center}
+  #mnav .mnavCta{display:grid;grid-template-columns:max-content;justify-content:start;gap:12px}#mnav .mnavCta .btn{display:block;text-align:center}
   @media (max-width:900px){#topnav .burger{display:block}}
   @media (min-width:901px){#mnav{display:none}}
 </style>
